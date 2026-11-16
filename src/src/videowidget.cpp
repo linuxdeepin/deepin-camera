@@ -112,14 +112,14 @@ videowidget::videowidget(DWidget *parent)
     m_pNormalItem->setZValue(0);
 
     m_bActive = false;   //是否录制中
-#if QT_VERSION_MAJOR > 5
-    m_player = new QMediaPlayer(this);
-    m_audioOutput = new QAudioOutput(this);
-    m_player->setAudioOutput(m_audioOutput);
-    m_player->setSource(QUrl("qrc:/resource/Camera.wav"));
-#else
-    m_takePicSound = new QSound(":/resource/Camera.wav");
-#endif
+    m_takePicSound = new QSoundEffect(this);
+    m_takePicSound->setSource(QUrl("qrc:/resource/Camera.wav"));
+    m_takePicSound->setLoopCount(1);
+    m_takePicSound->setVolume(1.0);
+    connect(m_takePicSound, &QSoundEffect::playingChanged,
+            this, &videowidget::onShutterSoundPlayingChanged);
+    connect(m_takePicSound, &QSoundEffect::statusChanged,
+            this, &videowidget::onShutterSoundStatusChanged);
     m_countTimer = new QTimer(this);
     m_flashTimer = new QTimer(this);
     m_recordingTimer = new QTimer(this);
@@ -1015,15 +1015,77 @@ void videowidget::showRecTime()
     qCDebug(appLog) << "Recording time updated:" << strTime;
 }
 
+void videowidget::startShutterSoundWarmup()
+{
+    /*!
+     * @brief 预热门格拍照音效：静音播放一次使底层音频后端就绪
+     *
+     * 将音量设为 0 并播放一次，触发 QSoundEffect 进入 Ready 状态。
+     * 若已在预热中或音效未就绪则直接返回。
+     */
+    if (m_shutterSoundWarming || m_takePicSound->status() != QSoundEffect::Ready) {
+        return;
+    }
+
+    m_shutterSoundWarming = true;
+    m_takePicSound->setVolume(0.0);
+    m_takePicSound->play();
+}
+
+void videowidget::onShutterSoundPlayingChanged()
+{
+    /*!
+     * @brief 门格音效播放状态变化处理
+     *
+     * 预热阶段：播放开始后立即 stop，恢复音量并标记预热完成；
+     * 若有待播放请求，则通过 QTimer::singleShot(0) 延迟触发实际播放。
+     */
+    if (!m_shutterSoundWarming) {
+        return;
+    }
+
+    if (m_takePicSound->isPlaying()) {
+        m_takePicSound->stop();
+        return;
+    }
+
+    m_shutterSoundWarming = false;
+    m_takePicSound->setVolume(1.0);
+    if (m_shutterSoundPending && get_sound_of_takeing_photo()) {
+        m_shutterSoundPending = false;
+        QTimer::singleShot(0, this, [this] {
+            if (get_sound_of_takeing_photo()) {
+                m_takePicSound->play();
+            }
+        });
+        return;
+    }
+    m_shutterSoundPending = false;
+}
+
+void videowidget::onShutterSoundStatusChanged()
+{
+    /*!
+     * @brief 门格音效加载状态变化处理
+     *
+     * 加载出错时重置预热/待播放标志并恢复音量；
+     * 有待播放请求且音效已就绪时重新触发预热流程。
+     */
+    if (m_takePicSound->status() == QSoundEffect::Error) {
+        m_shutterSoundWarming = false;
+        m_shutterSoundPending = false;
+        m_takePicSound->setVolume(1.0);
+    } else if (m_shutterSoundPending) {
+        startShutterSoundWarmup();
+    }
+}
+
 void videowidget::flash()
 {
     qCDebug(appLog) << "Entering flash";
     if (get_sound_of_takeing_photo()) {
-#if QT_VERSION_MAJOR > 5
-        m_player->play();
-#else
-        m_takePicSound->play();
-#endif
+        m_shutterSoundPending = true;
+        startShutterSoundWarmup();
     }
 
 #ifndef __mips__
@@ -2062,16 +2124,12 @@ videowidget::~videowidget()
     delete m_pNormalScene;
     m_pNormalScene = nullptr;
 
-#if QT_VERSION_MAJOR > 5
-    delete m_player;
-    m_player = nullptr;
-
-    delete m_audioOutput;
-    m_audioOutput = nullptr;
-#else
+    m_shutterSoundWarming = false;
+    m_shutterSoundPending = false;
+    disconnect(m_takePicSound, nullptr, this, nullptr);
+    m_takePicSound->stop();
     delete m_takePicSound;
     m_takePicSound = nullptr;
-#endif
 
     delete m_pGridLayout;
     m_pGridLayout = nullptr;

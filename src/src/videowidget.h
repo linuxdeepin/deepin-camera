@@ -17,14 +17,12 @@
 
 #include <QOpenGLWidget>
 #include <QOpenGLBuffer>
-#include <QtMultimedia/QSound>
 #include <QSvgRenderer>
 #else
 #include <QtOpenGLWidgets/QOpenGLWidget>
 #include <QtOpenGL/QOpenGLBuffer>
-#include <QMediaPlayer>
-#include <QAudioOutput>
 #endif
+#include <QSoundEffect>
 #include <QOpenGLFunctions>
 #include <QDateTime>
 #include <QGraphicsView>
@@ -51,12 +49,7 @@ class QGridLayout;
 class QVBoxLayout;
 class QHBoxLayout;
 class QSpacerItem;
-#if QT_VERSION_MAJOR > 5
-class QMediaPlayer;
-class QAudioOutput;
-#else
-class QSound;
-#endif
+class QSoundEffect;
 class QGraphicsSvgItem;
 
 #define FLASH_TIME 500//拍照闪光时间，500毫秒
@@ -434,6 +427,32 @@ private slots:
     */
     void onRecordAudio(uchar* data, uint size);
 
+    /**
+    * @brief startShutterSoundWarmup　预热门格拍照音效，静音播放一次使底层音频后端就绪
+    *
+    * 将音量设为 0 并播放一次，触发 QSoundEffect::statusChanged 进入 Ready 状态，
+    * 避免首次拍照时因音频后端初始化延迟导致音效丢失或次数不准。
+    * 若已在预热中或音效未就绪则直接返回。
+    */
+    void startShutterSoundWarmup();
+
+    /**
+    * @brief onShutterSoundPlayingChanged　门格音效播放状态变化槽函数
+    *
+    * 预热阶段：播放开始后立即 stop，恢复音量并标记预热完成；
+    * 若有待播放请求（m_shutterSoundPending），则通过 QTimer::singleShot(0) 延迟触发实际播放，
+    * 避免在 statusChanged 回调中递归 play 导致的状态混乱。
+    */
+    void onShutterSoundPlayingChanged();
+
+    /**
+    * @brief onShutterSoundStatusChanged　门格音效加载状态变化槽函数
+    *
+    * 音效加载出错时重置预热/待播放标志并恢复音量；
+    * 有待播放请求且音效已就绪时重新触发预热流程。
+    */
+    void onShutterSoundStatusChanged();
+
 private:
     void resizeEvent(QResizeEvent *size) Q_DECL_OVERRIDE;
 
@@ -548,12 +567,9 @@ private:
     DLabel                     *m_recordingTime;    //录制时长
     QString                    m_videoFormat;       //录制视频格式
 
-#if QT_VERSION_MAJOR > 5
-    QMediaPlayer               *m_player;
-    QAudioOutput               *m_audioOutput;
-#else
-    QSound                     *m_takePicSound;     //拍照声音
-#endif
+    QSoundEffect               *m_takePicSound;     //拍照声音
+    bool                        m_shutterSoundWarming = false;
+    bool                        m_shutterSoundPending = false;
     QString                    m_savePicFolder;     //图片文件夹路径
     QString                    m_saveVdFolder;      //视频文件夹路径
     QTimer                     *m_countTimer;       //倒计时定时器
