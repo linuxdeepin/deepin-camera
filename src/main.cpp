@@ -130,11 +130,10 @@ int main(int argc, char *argv[])
         XInitThreads();
     }
 
-    // 将日志配置提前，以确保所有日志没有遗漏
+    // 控制台日志尽早注册，确保启动阶段日志不遗漏
     //qputenv("QT_LOGGING_RULES", "*.debug=true;*.info=true");
     DLogManager::registerConsoleAppender();
-    DLogManager::registerFileAppender();
-    qInfo() << "LogFile:" << DLogManager::getlogFilePath();
+    // 文件日志路径依赖 organizationName/applicationName，必须在设置应用名后再注册
 
     // Task 326583 不参与合成器崩溃重连
     unsetenv("QT_WAYLAND_RECONNECT");
@@ -330,6 +329,10 @@ int main(int argc, char *argv[])
     qApp->setOrganizationName("deepin");
     //设置应用名称
     qApp->setApplicationName("deepin-camera");
+    // 文件日志依赖 organizationName/applicationName 计算路径，
+    // 必须在应用名设置完成后再注册，否则会写到 ~/.cache/.log
+    DLogManager::registerFileAppender();
+    qInfo() << "LogFile:" << DLogManager::getlogFilePath();
     //加载翻译
     qApp->loadTranslator(QList<QLocale>() << QLocale::system());
     //设置程序名称
