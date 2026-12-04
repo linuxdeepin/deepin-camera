@@ -1,5 +1,5 @@
 // Copyright (C) 2020 ~ 2021 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2023-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -129,12 +129,6 @@ int main(int argc, char *argv[])
         // 必须在任何 Xlib/Qt 使用之前开启 Xlib 线程安全，否则子线程里 XOpenDisplay 返回 NULL。
         XInitThreads();
     }
-
-    // 将日志配置提前，以确保所有日志没有遗漏
-    //qputenv("QT_LOGGING_RULES", "*.debug=true;*.info=true");
-    DLogManager::registerConsoleAppender();
-    DLogManager::registerFileAppender();
-    qInfo() << "LogFile:" << DLogManager::getlogFilePath();
 
     // Task 326583 不参与合成器崩溃重连
     unsetenv("QT_WAYLAND_RECONNECT");
@@ -336,6 +330,10 @@ int main(int argc, char *argv[])
     qApp->setApplicationDisplayName(QObject::tr("Camera"));
     //设置产品名称
     qApp->setProductName(QObject::tr("Camera"));
+    //日志
+    DLogManager::registerConsoleAppender();
+    DLogManager::registerFileAppender();
+    qInfo() << "LogFile:" << DLogManager::getlogFilePath();
     //版本
     qApp->setApplicationVersion(DApplication::buildVersion(VERSION));
     qWarning() << "Version:" << DApplication::buildVersion(VERSION);
