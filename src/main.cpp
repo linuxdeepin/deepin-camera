@@ -1,5 +1,5 @@
 // Copyright (C) 2020 ~ 2021 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2023-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -129,6 +129,10 @@ int main(int argc, char *argv[])
         // 必须在任何 Xlib/Qt 使用之前开启 Xlib 线程安全，否则子线程里 XOpenDisplay 返回 NULL。
         XInitThreads();
     }
+
+    // QApplication 尚未创建，提前设置应用标识，保证日志路径可被正确计算
+    QCoreApplication::setOrganizationName("deepin");
+    QCoreApplication::setApplicationName("deepin-camera");
 
     // 将日志配置提前，以确保所有日志没有遗漏
     //qputenv("QT_LOGGING_RULES", "*.debug=true;*.info=true");
