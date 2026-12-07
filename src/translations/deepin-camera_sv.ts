@@ -92,7 +92,7 @@
     </message>
     <message>
         <source>Shoot</source>
-        <translation>Skapa</translation>
+        <translation>Fotografera</translation>
     </message>
     <message>
         <source>Burst mode</source>
@@ -104,11 +104,11 @@
     </message>
     <message>
         <source>Output</source>
-        <translation>Utdrag</translation>
+        <translation>Utdata</translation>
     </message>
     <message>
         <source>Output format</source>
-        <translation>Utdragsformat</translation>
+        <translation>Utdataformat</translation>
     </message>
     <message>
         <source>4 pcs</source>
@@ -132,7 +132,7 @@
     </message>
     <message>
         <source>File not saved</source>
-        <translation>Filen är inte sparad</translation>
+        <translation>Filen har inte sparats.</translation>
     </message>
     <message>
         <source>Save to:</source>
@@ -242,7 +242,7 @@
     <name>ThumbnailsBar</name>
     <message>
         <source>Take photo</source>
-        <translation type="vanished">Ta foto</translation>
+        <translation type="vanished">Ta ett foto</translation>
     </message>
     <message>
         <source>Record video</source>
@@ -276,7 +276,7 @@
     </message>
     <message>
         <source>Vivid</source>
-        <translation>Intensiv</translation>
+        <translation>Livfull</translation>
     </message>
     <message>
         <source>Warm</source>
