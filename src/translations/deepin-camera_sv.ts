@@ -1,11 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="sv">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="sv">
 <context>
     <name>CMainWindow</name>
     <message>
         <source>Video recording is in progress. Close the window?</source>
-        <translation>Videoinspelning pågår. Stäng fönstret?</translation>
+        <translation>Videoinspelning pågår. Vill du stänga fönstret?</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="vanished">Öppna mapp</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -25,7 +27,7 @@
     </message>
     <message>
         <source>Switch Cameras</source>
-        <translation>Växla kameror</translation>
+        <translation>Byt kamera</translation>
     </message>
 </context>
 <context>
@@ -47,7 +49,7 @@
     </message>
     <message>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <source>Open folder</source>
@@ -62,11 +64,15 @@
     <name>QObject</name>
     <message>
         <source>You don&apos;t have permission to operate this folder</source>
-        <translation>Du har inte behörighet att arbeta med denna mapp</translation>
+        <translation>Du har inte behörighet att använda den här mappen</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="vanished">Ogiltig mapp</translation>
     </message>
     <message>
         <source>Open folder</source>
@@ -90,31 +96,31 @@
     </message>
     <message>
         <source>Burst mode</source>
-        <translation>Burstläge</translation>
+        <translation>Serietagning</translation>
     </message>
     <message>
         <source>Self-timer delay</source>
-        <translation>Selvtimedelay</translation>
+        <translation>Självutlösarens fördröjning</translation>
     </message>
     <message>
         <source>Output</source>
-        <translation>Utdata</translation>
+        <translation>Utdrag</translation>
     </message>
     <message>
         <source>Output format</source>
-        <translation>Utdataformat</translation>
+        <translation>Utdragsformat</translation>
     </message>
     <message>
         <source>4 pcs</source>
-        <translation>4 st</translation>
+        <translation>4 st.</translation>
     </message>
     <message>
         <source>10 pcs</source>
-        <translation>10 st</translation>
+        <translation>10 st.</translation>
     </message>
     <message>
         <source>None</source>
-        <translation>Ingen</translation>
+        <translation>Ingenting</translation>
     </message>
     <message>
         <source>Camera</source>
@@ -122,11 +128,15 @@
     </message>
     <message>
         <source>Camera is an image and video capture utility using your PC camera or webcam.</source>
-        <translation>Kamera är ett verktyg för att ta bilder och videor med din datorkamera eller webkamera.</translation>
+        <translation>Kamera är ett verktyg för att ta bilder och spela in video med datorns kamera eller en webbkamera.</translation>
     </message>
     <message>
         <source>File not saved</source>
-        <translation>Fil har inte sparats</translation>
+        <translation>Filen är inte sparad</translation>
+    </message>
+    <message>
+        <source>Save to:</source>
+        <translation type="vanished">Spara till:</translation>
     </message>
     <message>
         <source>Photo:</source>
@@ -138,15 +148,19 @@
     </message>
     <message>
         <source>Resolution settings</source>
-        <translation>Lösningstillställningar</translation>
+        <translation>Upplösningsinställningar</translation>
+    </message>
+    <message>
+        <source>Resolution:</source>
+        <translation type="vanished">Upplösning:</translation>
     </message>
     <message>
         <source>Photos:</source>
-        <translation>Fotografier:</translation>
+        <translation>Foton:</translation>
     </message>
     <message>
         <source>Videos:</source>
-        <translation>Videos:</translation>
+        <translation>Videor:</translation>
     </message>
     <message>
         <source>Sound effects</source>
@@ -154,11 +168,11 @@
     </message>
     <message>
         <source>Mirror mode</source>
-        <translation>Spegläge</translation>
+        <translation>Spegelläge</translation>
     </message>
     <message>
         <source>Flashlight</source>
-        <translation>Lamp</translation>
+        <translation>Ficklampa</translation>
     </message>
     <message>
         <source>Gridlines</source>
@@ -166,15 +180,15 @@
     </message>
     <message>
         <source>1*1 lines</source>
-        <translation>1:1 linjer</translation>
+        <translation>1 × 1 rutnät</translation>
     </message>
     <message>
         <source>2*2 lines</source>
-        <translation>2:2 linjer</translation>
+        <translation>2 × 2 rutnät</translation>
     </message>
     <message>
         <source>Maximum resolution:</source>
-        <translation>Maximal lösning:</translation>
+        <translation>Maximal upplösning:</translation>
     </message>
 </context>
 <context>
@@ -197,7 +211,7 @@
     </message>
     <message>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <source>Open</source>
@@ -213,15 +227,30 @@
     </message>
     <message>
         <source>Display shortcuts</source>
-        <translation>Visa snabbtangent</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <source>Stop taking photos</source>
-        <translation>Stoppa foto</translation>
+        <translation>Stoppa fotograferingen</translation>
     </message>
     <message>
         <source>Context menu</source>
         <translation>Kontextmeny</translation>
+    </message>
+</context>
+<context>
+    <name>ThumbnailsBar</name>
+    <message>
+        <source>Take photo</source>
+        <translation type="vanished">Ta foto</translation>
+    </message>
+    <message>
+        <source>Record video</source>
+        <translation type="vanished">Spela in video</translation>
+    </message>
+    <message>
+        <source>Stop taking photos</source>
+        <translation type="vanished">Stoppa fotograferingen</translation>
     </message>
 </context>
 <context>
@@ -232,11 +261,11 @@
     </message>
     <message>
         <source>mp4</source>
-        <translation>mp4</translation>
+        <translation>MP4</translation>
     </message>
     <message>
         <source>webm</source>
-        <translation>webm</translation>
+        <translation>WebM</translation>
     </message>
 </context>
 <context>
@@ -247,7 +276,7 @@
     </message>
     <message>
         <source>Vivid</source>
-        <translation>Vivid</translation>
+        <translation>Intensiv</translation>
     </message>
     <message>
         <source>Warm</source>
@@ -271,14 +300,14 @@
     </message>
     <message>
         <source>B&amp;W</source>
-        <translation>Svartvit</translation>
+        <translation>Svartvitt</translation>
     </message>
 </context>
 <context>
     <name>takePhotoSettingAreaWidget</name>
     <message>
         <source>Flashlight</source>
-        <translation>Lampljus</translation>
+        <translation>Ficklampa</translation>
     </message>
     <message>
         <source>On</source>
@@ -290,7 +319,7 @@
     </message>
     <message>
         <source>Delay capture</source>
-        <translation>Försenade upptag</translation>
+        <translation>Fördröjning av bildtagning</translation>
     </message>
     <message>
         <source>None</source>
@@ -314,6 +343,10 @@
     <message>
         <source>The webcam is in use</source>
         <translation>Webbkameran används redan</translation>
+    </message>
+    <message>
+        <source>Stop recording</source>
+        <translation type="vanished">Stoppa inspelning</translation>
     </message>
 </context>
 </TS>
