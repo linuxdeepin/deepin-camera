@@ -1,3 +1,10 @@
+deepin-camera (6.5.51) unstable; urgency=medium
+
+  * chore: Update version to 6.5.51
+  * fix: create the filter preview buttons inside their scroll area
+
+ -- zhanghongyuan <zhanghongyuan@uniontech.com>  Tue, 08 Dec 2026 20:55:29 +0800
+
 deepin-camera (6.5.50) unstable; urgency=medium
 
   * chore: Update version to 6.5.50
