@@ -112,15 +112,15 @@
     </message>
     <message>
         <source>4 pcs</source>
-        <translation>4 st.</translation>
+        <translation>4 bilder</translation>
     </message>
     <message>
         <source>10 pcs</source>
-        <translation>10 st.</translation>
+        <translation>10 bilder</translation>
     </message>
     <message>
         <source>None</source>
-        <translation>Ingenting</translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <source>Camera</source>
@@ -172,7 +172,7 @@
     </message>
     <message>
         <source>Flashlight</source>
-        <translation>Ficklampa</translation>
+        <translation>Blixt</translation>
     </message>
     <message>
         <source>Gridlines</source>
@@ -307,7 +307,7 @@
     <name>takePhotoSettingAreaWidget</name>
     <message>
         <source>Flashlight</source>
-        <translation>Ficklampa</translation>
+        <translation>Blixt</translation>
     </message>
     <message>
         <source>On</source>
