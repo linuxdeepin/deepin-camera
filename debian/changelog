@@ -1,3 +1,9 @@
+deepin-camera (6.5.52) unstable; urgency=medium
+
+  * chore: Update version to 6.5.52
+  * feat: add V27 build compatibility
+
+ -- dengzhongyuan <dengzhongyuan@uniontech.com>  Tue, 15 Dec 2026 21:27:41 +0800
 deepin-camera (6.5.51) unstable; urgency=medium
 
   * chore: Update version to 6.5.51
