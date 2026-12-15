@@ -104,11 +104,11 @@
     </message>
     <message>
         <source>Output</source>
-        <translation>Utdata</translation>
+        <translation>Utmatning</translation>
     </message>
     <message>
         <source>Output format</source>
-        <translation>Utdataformat</translation>
+        <translation>Utmatningsformat</translation>
     </message>
     <message>
         <source>4 pcs</source>
@@ -203,7 +203,7 @@
     </message>
     <message>
         <source>Stop recording</source>
-        <translation>Stoppa inspelning</translation>
+        <translation>Stoppa inspelningen</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -346,7 +346,7 @@
     </message>
     <message>
         <source>Stop recording</source>
-        <translation type="vanished">Stoppa inspelning</translation>
+        <translation type="vanished">Stoppa inspelningen</translation>
     </message>
 </context>
 </TS>
