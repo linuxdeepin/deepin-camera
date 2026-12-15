@@ -104,11 +104,11 @@
     </message>
     <message>
         <source>Output</source>
-        <translation>Utmatning</translation>
+        <translation>Utdata</translation>
     </message>
     <message>
         <source>Output format</source>
-        <translation>Utmatningsformat</translation>
+        <translation>Utdataformat</translation>
     </message>
     <message>
         <source>4 pcs</source>
