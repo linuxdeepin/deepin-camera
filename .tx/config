@@ -5,7 +5,7 @@ mode = developer
 
 [deepin-camera.deepin-camera-ts]
 file_filter = src/translations/deepin-camera_<lang>.ts
-source_file = src/translations/deepin-camera_en_US.ts
+source_file = src/translations/deepin-camera_en.ts
 source_lang = en_US
 type = QT
 

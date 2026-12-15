@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="hi_IN">
+<TS version="2.1" language="hi">
 <context>
     <name>CMainWindow</name>
     <message>
         <source>Video recording is in progress. Close the window?</source>
         <translation>वीडियो रिकॉर्ड प्रक्रिया जारी है। विंडो बंद की जाएँ?</translation>
-    </message>
-    <message>
-        <source>Open folder</source>
-        <translation type="vanished">फोल्डर खोलें</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -73,10 +69,6 @@
         <translation>बंद करें</translation>
     </message>
     <message>
-        <source>Invalid folder</source>
-        <translation type="vanished">अमान्य फोल्डर</translation>
-    </message>
-    <message>
         <source>Open folder</source>
         <translation>फोल्डर खोलें</translation>
     </message>
@@ -137,10 +129,6 @@
         <translation>फाइल संचित नहीं हुई</translation>
     </message>
     <message>
-        <source>Save to:</source>
-        <translation type="vanished">यहाँ संचित करें :</translation>
-    </message>
-    <message>
         <source>Photo:</source>
         <translation>फोटो :</translation>
     </message>
@@ -151,10 +139,6 @@
     <message>
         <source>Resolution settings</source>
         <translation>रेजोलुशन सेटिंग्स</translation>
-    </message>
-    <message>
-        <source>Resolution:</source>
-        <translation type="vanished">रेजोलुशन :</translation>
     </message>
     <message>
         <source>Photos:</source>
@@ -190,6 +174,198 @@
     </message>
     <message>
         <source>Maximum resolution:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OptionPicLineEditBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OptionVideoLineEditBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OptionFormatLabel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OptionFrame</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PicOption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>VideoOption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OptionPicSelectableLineEdit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OptionVideoSelectableLineEdit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OptionInvalidDialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SettingDialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MainWindow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TitleBar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TitleMenu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>VideoPreviewWidget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SelectBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PicVdBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TakeVdEndBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ThumbnailPreview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ModeSwitchBox</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SwitchRecordBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LeftBtnsBox</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>UnfoldBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FoldBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FlashlightUnfoldBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FlashlightFoldBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FlashlightOnBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FlashlightOffBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DelayUnfoldBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DelayFoldBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DelayNoDelayBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delay3SecBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delay6SecBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FiltersUnfoldBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FiltersFoldBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FiltersCloseBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ExposureBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ExposureSlider</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ShortcutCallMenu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ShortcutCopy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ShortcutDelete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ShortcutOpenFolder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ShortcutPrint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ViewShortCut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SpaceShortCut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CloseDlg</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PrintDialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CancelBtn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CloseBtn</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -241,25 +417,18 @@
     </message>
 </context>
 <context>
-    <name>ThumbnailsBar</name>
-    <message>
-        <source>Take photo</source>
-        <translation type="vanished">चित्र लें</translation>
-    </message>
-    <message>
-        <source>Record video</source>
-        <translation type="vanished">वीडियो रिकॉर्ड करें</translation>
-    </message>
-    <message>
-        <source>Stop taking photos</source>
-        <translation type="vanished">चित्र लेना बंद करें</translation>
-    </message>
-</context>
-<context>
     <name>dc::Settings</name>
     <message>
         <source>None</source>
         <translation>कुछ नहीं</translation>
+    </message>
+    <message>
+        <source>mp4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>webm</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -339,8 +508,8 @@
         <translation>वेब कैम कार्यरत है</translation>
     </message>
     <message>
-        <source>Stop recording</source>
-        <translation type="vanished">रिकॉर्डिंग बंद करें</translation>
+        <source>Your camera might not be turned on. If you need to use it, please check whether the hardware switch of the camera or the camera hotkey on the keyboard is enabled</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>
