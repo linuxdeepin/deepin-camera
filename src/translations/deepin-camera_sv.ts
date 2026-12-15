@@ -64,7 +64,7 @@
     <name>QObject</name>
     <message>
         <source>You don&apos;t have permission to operate this folder</source>
-        <translation>Du har inte behörighet att använda den här mappen</translation>
+        <translation>Du saknar behörighet att använda den här mappen</translation>
     </message>
     <message>
         <source>Close</source>
@@ -88,7 +88,7 @@
     </message>
     <message>
         <source>File location</source>
-        <translation>Filplats</translation>
+        <translation>Filens plats</translation>
     </message>
     <message>
         <source>Shoot</source>
@@ -100,7 +100,7 @@
     </message>
     <message>
         <source>Self-timer delay</source>
-        <translation>Självutlösarens fördröjning</translation>
+        <translation>Fördröjning för självutlösaren</translation>
     </message>
     <message>
         <source>Output</source>
@@ -319,7 +319,7 @@
     </message>
     <message>
         <source>Delay capture</source>
-        <translation>Fördröjning av bildtagning</translation>
+        <translation>Fördröjd bildtagning</translation>
     </message>
     <message>
         <source>None</source>
