@@ -17,15 +17,15 @@
     </message>
     <message>
         <source>Photo</source>
-        <translation type="unfinished"></translation>
+        <translation>Φωτογραφία</translation>
     </message>
     <message>
         <source>Video</source>
-        <translation type="unfinished"></translation>
+        <translation>Βίντεο</translation>
     </message>
     <message>
         <source>Switch Cameras</source>
-        <translation type="unfinished"></translation>
+        <translation>Αλλαγή καμερών</translation>
     </message>
 </context>
 <context>
@@ -55,7 +55,7 @@
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκτύπωση</translation>
     </message>
 </context>
 <context>
@@ -82,7 +82,7 @@
     </message>
     <message>
         <source>File location</source>
-        <translation>Τοποθεσία φακέλου</translation>
+        <translation>Τοποθεσία αρχείου</translation>
     </message>
     <message>
         <source>Shoot</source>
@@ -138,235 +138,235 @@
     </message>
     <message>
         <source>Resolution settings</source>
-        <translation>Ρυθμίσεις ανάλυσεις</translation>
+        <translation>Ρυθμίσεις ανάλυσης</translation>
     </message>
     <message>
         <source>Photos:</source>
-        <translation type="unfinished"></translation>
+        <translation>Φωτογραφίες:</translation>
     </message>
     <message>
         <source>Videos:</source>
-        <translation type="unfinished"></translation>
+        <translation>Βίντεο:</translation>
     </message>
     <message>
         <source>Sound effects</source>
-        <translation type="unfinished"></translation>
+        <translation>Ηχητικά εφέ</translation>
     </message>
     <message>
         <source>Mirror mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία καθρέφτη</translation>
     </message>
     <message>
         <source>Flashlight</source>
-        <translation type="unfinished"></translation>
+        <translation>Φακός</translation>
     </message>
     <message>
         <source>Gridlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμμές περιοχής</translation>
     </message>
     <message>
         <source>1*1 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμμές 1*1</translation>
     </message>
     <message>
         <source>2*2 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμμές 2*2</translation>
     </message>
     <message>
         <source>Maximum resolution:</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγιστη ανάλυση:</translation>
     </message>
     <message>
         <source>OptionPicLineEditBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionPicLineEditBtn</translation>
     </message>
     <message>
         <source>OptionVideoLineEditBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionVideoLineEditBtn</translation>
     </message>
     <message>
         <source>OptionFormatLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionFormatLabel</translation>
     </message>
     <message>
         <source>OptionFrame</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionFrame</translation>
     </message>
     <message>
         <source>PicOption</source>
-        <translation type="unfinished"></translation>
+        <translation>PicOption</translation>
     </message>
     <message>
         <source>VideoOption</source>
-        <translation type="unfinished"></translation>
+        <translation>VideoOption</translation>
     </message>
     <message>
         <source>OptionPicSelectableLineEdit</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionPicSelectableLineEdit</translation>
     </message>
     <message>
         <source>OptionVideoSelectableLineEdit</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionVideoSelectableLineEdit</translation>
     </message>
     <message>
         <source>OptionInvalidDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionInvalidDialog</translation>
     </message>
     <message>
         <source>SettingDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>SettingDialog</translation>
     </message>
     <message>
         <source>MainWindow</source>
-        <translation type="unfinished"></translation>
+        <translation>MainWindow</translation>
     </message>
     <message>
         <source>TitleBar</source>
-        <translation type="unfinished"></translation>
+        <translation>TitleBar</translation>
     </message>
     <message>
         <source>TitleMenu</source>
-        <translation type="unfinished"></translation>
+        <translation>TitleMenu</translation>
     </message>
     <message>
         <source>VideoPreviewWidget</source>
-        <translation type="unfinished"></translation>
+        <translation>VideoPreviewWidget</translation>
     </message>
     <message>
         <source>SelectBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>SelectBtn</translation>
     </message>
     <message>
         <source>PicVdBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>PicVdBtn</translation>
     </message>
     <message>
         <source>TakeVdEndBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>TakeVdEndBtn</translation>
     </message>
     <message>
         <source>ThumbnailPreview</source>
-        <translation type="unfinished"></translation>
+        <translation>ThumbnailPreview</translation>
     </message>
     <message>
         <source>ModeSwitchBox</source>
-        <translation type="unfinished"></translation>
+        <translation>ModeSwitchBox</translation>
     </message>
     <message>
         <source>SwitchRecordBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>SwitchRecordBtn</translation>
     </message>
     <message>
         <source>LeftBtnsBox</source>
-        <translation type="unfinished"></translation>
+        <translation>LeftBtnsBox</translation>
     </message>
     <message>
         <source>UnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>UnfoldBtn</translation>
     </message>
     <message>
         <source>FoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FoldBtn</translation>
     </message>
     <message>
         <source>FlashlightUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightUnfoldBtn</translation>
     </message>
     <message>
         <source>FlashlightFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightFoldBtn</translation>
     </message>
     <message>
         <source>FlashlightOnBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightOnBtn</translation>
     </message>
     <message>
         <source>FlashlightOffBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightOffBtn</translation>
     </message>
     <message>
         <source>DelayUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayUnfoldBtn</translation>
     </message>
     <message>
         <source>DelayFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayFoldBtn</translation>
     </message>
     <message>
         <source>DelayNoDelayBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayNoDelayBtn</translation>
     </message>
     <message>
         <source>Delay3SecBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>Delay3SecBtn</translation>
     </message>
     <message>
         <source>Delay6SecBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>Delay6SecBtn</translation>
     </message>
     <message>
         <source>FiltersUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersUnfoldBtn</translation>
     </message>
     <message>
         <source>FiltersFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersFoldBtn</translation>
     </message>
     <message>
         <source>FiltersCloseBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersCloseBtn</translation>
     </message>
     <message>
         <source>ExposureBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>ExposureBtn</translation>
     </message>
     <message>
         <source>ExposureSlider</source>
-        <translation type="unfinished"></translation>
+        <translation>ExposureSlider</translation>
     </message>
     <message>
         <source>ShortcutCallMenu</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutCallMenu</translation>
     </message>
     <message>
         <source>ShortcutCopy</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutCopy</translation>
     </message>
     <message>
         <source>ShortcutDelete</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutDelete</translation>
     </message>
     <message>
         <source>ShortcutOpenFolder</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutOpenFolder</translation>
     </message>
     <message>
         <source>ShortcutPrint</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutPrint</translation>
     </message>
     <message>
         <source>ViewShortCut</source>
-        <translation type="unfinished"></translation>
+        <translation>ViewShortCut</translation>
     </message>
     <message>
         <source>SpaceShortCut</source>
-        <translation type="unfinished"></translation>
+        <translation>SpaceShortCut</translation>
     </message>
     <message>
         <source>CloseDlg</source>
-        <translation type="unfinished"></translation>
+        <translation>CloseDlg</translation>
     </message>
     <message>
         <source>PrintDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>PrintDialog</translation>
     </message>
     <message>
         <source>CancelBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>CancelBtn</translation>
     </message>
     <message>
         <source>CloseBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>CloseBtn</translation>
     </message>
 </context>
 <context>
@@ -381,7 +381,7 @@
     </message>
     <message>
         <source>Stop recording</source>
-        <translation>Λήξη εγγραφής</translation>
+        <translation>Διακοπή εγγραφής</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -393,27 +393,27 @@
     </message>
     <message>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Άνοιγμα</translation>
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκτύπωση</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>Βοήθεια</translation>
     </message>
     <message>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση συντομεύσεων</translation>
     </message>
     <message>
         <source>Stop taking photos</source>
-        <translation>Ακύρωση λήψης φωτογραφιών</translation>
+        <translation>Διακοπή λήψης φωτογραφιών</translation>
     </message>
     <message>
         <source>Context menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Μενού περιβάλλοντος</translation>
     </message>
 </context>
 <context>
@@ -424,77 +424,77 @@
     </message>
     <message>
         <source>mp4</source>
-        <translation type="unfinished"></translation>
+        <translation>mp4</translation>
     </message>
     <message>
         <source>webm</source>
-        <translation type="unfinished"></translation>
+        <translation>webm</translation>
     </message>
 </context>
 <context>
     <name>filterPreviewButton</name>
     <message>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανονική</translation>
     </message>
     <message>
         <source>Vivid</source>
-        <translation type="unfinished"></translation>
+        <translation>Ζωντανή</translation>
     </message>
     <message>
         <source>Warm</source>
-        <translation type="unfinished"></translation>
+        <translation>Θερμή</translation>
     </message>
     <message>
         <source>Cold</source>
-        <translation type="unfinished"></translation>
+        <translation>Ψυχρή</translation>
     </message>
     <message>
         <source>Retro</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρετρό</translation>
     </message>
     <message>
         <source>Film</source>
-        <translation type="unfinished"></translation>
+        <translation>Φιλμ</translation>
     </message>
     <message>
         <source>Gray</source>
-        <translation type="unfinished"></translation>
+        <translation>Γκρι</translation>
     </message>
     <message>
         <source>B&amp;W</source>
-        <translation type="unfinished"></translation>
+        <translation>Μαύρο-λευκό</translation>
     </message>
 </context>
 <context>
     <name>takePhotoSettingAreaWidget</name>
     <message>
         <source>Flashlight</source>
-        <translation type="unfinished"></translation>
+        <translation>Φακός</translation>
     </message>
     <message>
         <source>On</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργός</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Απενεργοποιημένο</translation>
     </message>
     <message>
         <source>Delay capture</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθυστέρηση λήψης</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">Κανένα</translation>
+        <translation>Κανένα</translation>
     </message>
     <message>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translation>Φίλτρα</translation>
     </message>
     <message>
         <source>Exposure</source>
-        <translation type="unfinished"></translation>
+        <translation>Έκθεση</translation>
     </message>
 </context>
 <context>
@@ -509,7 +509,7 @@
     </message>
     <message>
         <source>Your camera might not be turned on. If you need to use it, please check whether the hardware switch of the camera or the camera hotkey on the keyboard is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Η κάμερά σας μπορεί να μην είναι ενεργοποιημένη. Εάν χρειάζεται να τη χρησιμοποιήσετε, ελέγξτε αν ο διακόπτης υλικού της κάμερας ή το πλήκτρο συντόμευσης κάμερας στο πληκτρολόγιο είναι ενεργοποιημένο</translation>
     </message>
 </context>
 </TS>

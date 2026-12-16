@@ -162,211 +162,211 @@
     </message>
     <message>
         <source>Gridlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Líneas de cuadrícula</translation>
     </message>
     <message>
         <source>1*1 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>líneas 1*1</translation>
     </message>
     <message>
         <source>2*2 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>líneas 2*2</translation>
     </message>
     <message>
         <source>Maximum resolution:</source>
-        <translation type="unfinished"></translation>
+        <translation>Resolución máxima:</translation>
     </message>
     <message>
         <source>OptionPicLineEditBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionPicLineEditBtn</translation>
     </message>
     <message>
         <source>OptionVideoLineEditBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionVideoLineEditBtn</translation>
     </message>
     <message>
         <source>OptionFormatLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionFormatLabel</translation>
     </message>
     <message>
         <source>OptionFrame</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionFrame</translation>
     </message>
     <message>
         <source>PicOption</source>
-        <translation type="unfinished"></translation>
+        <translation>PicOption</translation>
     </message>
     <message>
         <source>VideoOption</source>
-        <translation type="unfinished"></translation>
+        <translation>VideoOption</translation>
     </message>
     <message>
         <source>OptionPicSelectableLineEdit</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionPicSelectableLineEdit</translation>
     </message>
     <message>
         <source>OptionVideoSelectableLineEdit</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionVideoSelectableLineEdit</translation>
     </message>
     <message>
         <source>OptionInvalidDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionInvalidDialog</translation>
     </message>
     <message>
         <source>SettingDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>SettingDialog</translation>
     </message>
     <message>
         <source>MainWindow</source>
-        <translation type="unfinished"></translation>
+        <translation>MainWindow</translation>
     </message>
     <message>
         <source>TitleBar</source>
-        <translation type="unfinished"></translation>
+        <translation>TitleBar</translation>
     </message>
     <message>
         <source>TitleMenu</source>
-        <translation type="unfinished"></translation>
+        <translation>TitleMenu</translation>
     </message>
     <message>
         <source>VideoPreviewWidget</source>
-        <translation type="unfinished"></translation>
+        <translation>VideoPreviewWidget</translation>
     </message>
     <message>
         <source>SelectBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>SelectBtn</translation>
     </message>
     <message>
         <source>PicVdBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>PicVdBtn</translation>
     </message>
     <message>
         <source>TakeVdEndBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>TakeVdEndBtn</translation>
     </message>
     <message>
         <source>ThumbnailPreview</source>
-        <translation type="unfinished"></translation>
+        <translation>ThumbnailPreview</translation>
     </message>
     <message>
         <source>ModeSwitchBox</source>
-        <translation type="unfinished"></translation>
+        <translation>ModeSwitchBox</translation>
     </message>
     <message>
         <source>SwitchRecordBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>SwitchRecordBtn</translation>
     </message>
     <message>
         <source>LeftBtnsBox</source>
-        <translation type="unfinished"></translation>
+        <translation>LeftBtnsBox</translation>
     </message>
     <message>
         <source>UnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>UnfoldBtn</translation>
     </message>
     <message>
         <source>FoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FoldBtn</translation>
     </message>
     <message>
         <source>FlashlightUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightUnfoldBtn</translation>
     </message>
     <message>
         <source>FlashlightFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightFoldBtn</translation>
     </message>
     <message>
         <source>FlashlightOnBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightOnBtn</translation>
     </message>
     <message>
         <source>FlashlightOffBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightOffBtn</translation>
     </message>
     <message>
         <source>DelayUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayUnfoldBtn</translation>
     </message>
     <message>
         <source>DelayFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayFoldBtn</translation>
     </message>
     <message>
         <source>DelayNoDelayBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayNoDelayBtn</translation>
     </message>
     <message>
         <source>Delay3SecBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>Delay3SecBtn</translation>
     </message>
     <message>
         <source>Delay6SecBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>Delay6SecBtn</translation>
     </message>
     <message>
         <source>FiltersUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersUnfoldBtn</translation>
     </message>
     <message>
         <source>FiltersFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersFoldBtn</translation>
     </message>
     <message>
         <source>FiltersCloseBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersCloseBtn</translation>
     </message>
     <message>
         <source>ExposureBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>ExposureBtn</translation>
     </message>
     <message>
         <source>ExposureSlider</source>
-        <translation type="unfinished"></translation>
+        <translation>ExposureSlider</translation>
     </message>
     <message>
         <source>ShortcutCallMenu</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutCallMenu</translation>
     </message>
     <message>
         <source>ShortcutCopy</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutCopy</translation>
     </message>
     <message>
         <source>ShortcutDelete</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutDelete</translation>
     </message>
     <message>
         <source>ShortcutOpenFolder</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutOpenFolder</translation>
     </message>
     <message>
         <source>ShortcutPrint</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutPrint</translation>
     </message>
     <message>
         <source>ViewShortCut</source>
-        <translation type="unfinished"></translation>
+        <translation>ViewShortCut</translation>
     </message>
     <message>
         <source>SpaceShortCut</source>
-        <translation type="unfinished"></translation>
+        <translation>SpaceShortCut</translation>
     </message>
     <message>
         <source>CloseDlg</source>
-        <translation type="unfinished"></translation>
+        <translation>CloseDlg</translation>
     </message>
     <message>
         <source>PrintDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>PrintDialog</translation>
     </message>
     <message>
         <source>CancelBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>CancelBtn</translation>
     </message>
     <message>
         <source>CloseBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>CloseBtn</translation>
     </message>
 </context>
 <context>
@@ -424,11 +424,11 @@
     </message>
     <message>
         <source>mp4</source>
-        <translation type="unfinished"></translation>
+        <translation>mp4</translation>
     </message>
     <message>
         <source>webm</source>
-        <translation type="unfinished"></translation>
+        <translation>webm</translation>
     </message>
 </context>
 <context>
@@ -509,7 +509,7 @@
     </message>
     <message>
         <source>Your camera might not be turned on. If you need to use it, please check whether the hardware switch of the camera or the camera hotkey on the keyboard is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Es posible que la cámara no esté encendida. Si necesita usarla, compruebe si el interruptor de hardware de la cámara o la tecla de acceso rápido de la cámara en el teclado está activado</translation>
     </message>
 </context>
 </TS>

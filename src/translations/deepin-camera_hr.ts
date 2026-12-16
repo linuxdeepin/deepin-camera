@@ -13,19 +13,19 @@
     </message>
     <message>
         <source>None</source>
-        <translation>NIjedan</translation>
+        <translation>Nijedan</translation>
     </message>
     <message>
         <source>Photo</source>
-        <translation type="unfinished"></translation>
+        <translation>Slika</translation>
     </message>
     <message>
         <source>Video</source>
-        <translation type="unfinished"></translation>
+        <translation>Video</translation>
     </message>
     <message>
         <source>Switch Cameras</source>
-        <translation type="unfinished"></translation>
+        <translation>Prebaciti kamere</translation>
     </message>
 </context>
 <context>
@@ -62,7 +62,7 @@
     <name>QObject</name>
     <message>
         <source>You don&apos;t have permission to operate this folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Nemate dopuštenje za rad u ovom folderu</translation>
     </message>
     <message>
         <source>Close</source>
@@ -86,35 +86,35 @@
     </message>
     <message>
         <source>Shoot</source>
-        <translation type="unfinished"></translation>
+        <translation>Snimi</translation>
     </message>
     <message>
         <source>Burst mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim serije</translation>
     </message>
     <message>
         <source>Self-timer delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Odgoda samookidača</translation>
     </message>
     <message>
         <source>Output</source>
-        <translation type="unfinished"></translation>
+        <translation>Izlaz</translation>
     </message>
     <message>
         <source>Output format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format izlaza</translation>
     </message>
     <message>
         <source>4 pcs</source>
-        <translation type="unfinished"></translation>
+        <translation>4 komada</translation>
     </message>
     <message>
         <source>10 pcs</source>
-        <translation type="unfinished"></translation>
+        <translation>10 komada</translation>
     </message>
     <message>
         <source>None</source>
-        <translation>NIjedan</translation>
+        <translation>Nijedan</translation>
     </message>
     <message>
         <source>Camera</source>
@@ -122,7 +122,7 @@
     </message>
     <message>
         <source>Camera is an image and video capture utility using your PC camera or webcam.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kamera je alat za snimanje slika i videa koristeći vašu računarsku kameru ili webkameru.</translation>
     </message>
     <message>
         <source>File not saved</source>
@@ -154,219 +154,219 @@
     </message>
     <message>
         <source>Mirror mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Zrcalni režim</translation>
     </message>
     <message>
         <source>Flashlight</source>
-        <translation type="unfinished"></translation>
+        <translation>Reflektor</translation>
     </message>
     <message>
         <source>Gridlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Mreža</translation>
     </message>
     <message>
         <source>1*1 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>1*1 linije</translation>
     </message>
     <message>
         <source>2*2 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>2*2 linije</translation>
     </message>
     <message>
         <source>Maximum resolution:</source>
-        <translation type="unfinished"></translation>
+        <translation>Maksimalna rezolucija:</translation>
     </message>
     <message>
         <source>OptionPicLineEditBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionPicLineEditBtn</translation>
     </message>
     <message>
         <source>OptionVideoLineEditBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionVideoLineEditBtn</translation>
     </message>
     <message>
         <source>OptionFormatLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionFormatLabel</translation>
     </message>
     <message>
         <source>OptionFrame</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionFrame</translation>
     </message>
     <message>
         <source>PicOption</source>
-        <translation type="unfinished"></translation>
+        <translation>PicOption</translation>
     </message>
     <message>
         <source>VideoOption</source>
-        <translation type="unfinished"></translation>
+        <translation>VideoOption</translation>
     </message>
     <message>
         <source>OptionPicSelectableLineEdit</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionPicSelectableLineEdit</translation>
     </message>
     <message>
         <source>OptionVideoSelectableLineEdit</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionVideoSelectableLineEdit</translation>
     </message>
     <message>
         <source>OptionInvalidDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionInvalidDialog</translation>
     </message>
     <message>
         <source>SettingDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>SettingDialog</translation>
     </message>
     <message>
         <source>MainWindow</source>
-        <translation type="unfinished"></translation>
+        <translation>MainWindow</translation>
     </message>
     <message>
         <source>TitleBar</source>
-        <translation type="unfinished"></translation>
+        <translation>TitleBar</translation>
     </message>
     <message>
         <source>TitleMenu</source>
-        <translation type="unfinished"></translation>
+        <translation>TitleMenu</translation>
     </message>
     <message>
         <source>VideoPreviewWidget</source>
-        <translation type="unfinished"></translation>
+        <translation>VideoPreviewWidget</translation>
     </message>
     <message>
         <source>SelectBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>SelectBtn</translation>
     </message>
     <message>
         <source>PicVdBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>PicVdBtn</translation>
     </message>
     <message>
         <source>TakeVdEndBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>TakeVdEndBtn</translation>
     </message>
     <message>
         <source>ThumbnailPreview</source>
-        <translation type="unfinished"></translation>
+        <translation>ThumbnailPreview</translation>
     </message>
     <message>
         <source>ModeSwitchBox</source>
-        <translation type="unfinished"></translation>
+        <translation>ModeSwitchBox</translation>
     </message>
     <message>
         <source>SwitchRecordBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>SwitchRecordBtn</translation>
     </message>
     <message>
         <source>LeftBtnsBox</source>
-        <translation type="unfinished"></translation>
+        <translation>LeftBtnsBox</translation>
     </message>
     <message>
         <source>UnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>UnfoldBtn</translation>
     </message>
     <message>
         <source>FoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FoldBtn</translation>
     </message>
     <message>
         <source>FlashlightUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightUnfoldBtn</translation>
     </message>
     <message>
         <source>FlashlightFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightFoldBtn</translation>
     </message>
     <message>
         <source>FlashlightOnBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightOnBtn</translation>
     </message>
     <message>
         <source>FlashlightOffBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightOffBtn</translation>
     </message>
     <message>
         <source>DelayUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayUnfoldBtn</translation>
     </message>
     <message>
         <source>DelayFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayFoldBtn</translation>
     </message>
     <message>
         <source>DelayNoDelayBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayNoDelayBtn</translation>
     </message>
     <message>
         <source>Delay3SecBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>Delay3SecBtn</translation>
     </message>
     <message>
         <source>Delay6SecBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>Delay6SecBtn</translation>
     </message>
     <message>
         <source>FiltersUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersUnfoldBtn</translation>
     </message>
     <message>
         <source>FiltersFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersFoldBtn</translation>
     </message>
     <message>
         <source>FiltersCloseBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersCloseBtn</translation>
     </message>
     <message>
         <source>ExposureBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>ExposureBtn</translation>
     </message>
     <message>
         <source>ExposureSlider</source>
-        <translation type="unfinished"></translation>
+        <translation>ExposureSlider</translation>
     </message>
     <message>
         <source>ShortcutCallMenu</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutCallMenu</translation>
     </message>
     <message>
         <source>ShortcutCopy</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutCopy</translation>
     </message>
     <message>
         <source>ShortcutDelete</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutDelete</translation>
     </message>
     <message>
         <source>ShortcutOpenFolder</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutOpenFolder</translation>
     </message>
     <message>
         <source>ShortcutPrint</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutPrint</translation>
     </message>
     <message>
         <source>ViewShortCut</source>
-        <translation type="unfinished"></translation>
+        <translation>ViewShortCut</translation>
     </message>
     <message>
         <source>SpaceShortCut</source>
-        <translation type="unfinished"></translation>
+        <translation>SpaceShortCut</translation>
     </message>
     <message>
         <source>CloseDlg</source>
-        <translation type="unfinished"></translation>
+        <translation>CloseDlg</translation>
     </message>
     <message>
         <source>PrintDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>PrintDialog</translation>
     </message>
     <message>
         <source>CancelBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>CancelBtn</translation>
     </message>
     <message>
         <source>CloseBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>CloseBtn</translation>
     </message>
 </context>
 <context>
@@ -420,81 +420,81 @@
     <name>dc::Settings</name>
     <message>
         <source>None</source>
-        <translation>NIjedan</translation>
+        <translation>Nijedan</translation>
     </message>
     <message>
         <source>mp4</source>
-        <translation type="unfinished"></translation>
+        <translation>mp4</translation>
     </message>
     <message>
         <source>webm</source>
-        <translation type="unfinished"></translation>
+        <translation>webm</translation>
     </message>
 </context>
 <context>
     <name>filterPreviewButton</name>
     <message>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Normalan</translation>
     </message>
     <message>
         <source>Vivid</source>
-        <translation type="unfinished"></translation>
+        <translation>Živahan</translation>
     </message>
     <message>
         <source>Warm</source>
-        <translation type="unfinished"></translation>
+        <translation>Top</translation>
     </message>
     <message>
         <source>Cold</source>
-        <translation type="unfinished"></translation>
+        <translation>Hladan</translation>
     </message>
     <message>
         <source>Retro</source>
-        <translation type="unfinished"></translation>
+        <translation>Retro</translation>
     </message>
     <message>
         <source>Film</source>
-        <translation type="unfinished"></translation>
+        <translation>Film</translation>
     </message>
     <message>
         <source>Gray</source>
-        <translation type="unfinished"></translation>
+        <translation>Siva</translation>
     </message>
     <message>
         <source>B&amp;W</source>
-        <translation type="unfinished"></translation>
+        <translation>B&amp;W</translation>
     </message>
 </context>
 <context>
     <name>takePhotoSettingAreaWidget</name>
     <message>
         <source>Flashlight</source>
-        <translation type="unfinished"></translation>
+        <translation>Reflektor</translation>
     </message>
     <message>
         <source>On</source>
-        <translation type="unfinished"></translation>
+        <translation>Uključen</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Isključeno</translation>
     </message>
     <message>
         <source>Delay capture</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadliječi snimanje</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">NIjedan</translation>
+        <translation>Nijedan</translation>
     </message>
     <message>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translation>Filteri</translation>
     </message>
     <message>
         <source>Exposure</source>
-        <translation type="unfinished"></translation>
+        <translation>Osvetljenje</translation>
     </message>
 </context>
 <context>
@@ -509,7 +509,7 @@
     </message>
     <message>
         <source>Your camera might not be turned on. If you need to use it, please check whether the hardware switch of the camera or the camera hotkey on the keyboard is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Vaša kamera možda nije uključena. Ako je trebate koristiti, provjerite je li uključen hardverski prekidač kamere ili prečac kamere na tipkovnici</translation>
     </message>
 </context>
 </TS>
