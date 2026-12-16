@@ -5,511 +5,511 @@
     <name>CMainWindow</name>
     <message>
         <source>Video recording is in progress. Close the window?</source>
-        <translation type="unfinished"></translation>
+        <translation>Videoopptredet er i gang. Lukk vinduet?</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Innstillinger</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <source>Photo</source>
-        <translation type="unfinished"></translation>
+        <translation>Foto</translation>
     </message>
     <message>
         <source>Video</source>
-        <translation type="unfinished"></translation>
+        <translation>Video</translation>
     </message>
     <message>
         <source>Switch Cameras</source>
-        <translation type="unfinished"></translation>
+        <translation>Bytt kamera</translation>
     </message>
 </context>
 <context>
     <name>CloseDialog</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Lukk</translation>
     </message>
 </context>
 <context>
     <name>ImageItem</name>
     <message>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopier</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Slett</translation>
     </message>
     <message>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Åpne mappe</translation>
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriv ut</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>You don&apos;t have permission to operate this folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har ikke tillatelse til å operere denne mappen</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Lukk</translation>
     </message>
     <message>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Åpne mappe</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Innstillinger</translation>
     </message>
     <message>
         <source>Basic</source>
-        <translation type="unfinished"></translation>
+        <translation>Grunnleggende</translation>
     </message>
     <message>
         <source>File location</source>
-        <translation type="unfinished"></translation>
+        <translation>Filsted</translation>
     </message>
     <message>
         <source>Shoot</source>
-        <translation type="unfinished"></translation>
+        <translation>Ta bilde</translation>
     </message>
     <message>
         <source>Burst mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Burst-modus</translation>
     </message>
     <message>
         <source>Self-timer delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Selv-timer forsinkelse</translation>
     </message>
     <message>
         <source>Output</source>
-        <translation type="unfinished"></translation>
+        <translation>Utdata</translation>
     </message>
     <message>
         <source>Output format</source>
-        <translation type="unfinished"></translation>
+        <translation>Utdataformat</translation>
     </message>
     <message>
         <source>4 pcs</source>
-        <translation type="unfinished"></translation>
+        <translation>4 stk</translation>
     </message>
     <message>
         <source>10 pcs</source>
-        <translation type="unfinished"></translation>
+        <translation>10 stk</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <source>Camera</source>
-        <translation type="unfinished"></translation>
+        <translation>Kamera</translation>
     </message>
     <message>
         <source>Camera is an image and video capture utility using your PC camera or webcam.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kamera er et verktøy for oppfølging av bilder og videoer ved bruk av PC-kameraet eller webcam.</translation>
     </message>
     <message>
         <source>File not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Fil ikke lagret</translation>
     </message>
     <message>
         <source>Photo:</source>
-        <translation type="unfinished"></translation>
+        <translation>Foto:</translation>
     </message>
     <message>
         <source>Video:</source>
-        <translation type="unfinished"></translation>
+        <translation>Video:</translation>
     </message>
     <message>
         <source>Resolution settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Oppløsningsinnstillinger</translation>
     </message>
     <message>
         <source>Photos:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fotografer:</translation>
     </message>
     <message>
         <source>Videos:</source>
-        <translation type="unfinished"></translation>
+        <translation>Videos:</translation>
     </message>
     <message>
         <source>Sound effects</source>
-        <translation type="unfinished"></translation>
+        <translation>Lyd effekter</translation>
     </message>
     <message>
         <source>Mirror mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Speilmodus</translation>
     </message>
     <message>
         <source>Flashlight</source>
-        <translation type="unfinished"></translation>
+        <translation>Lampe</translation>
     </message>
     <message>
         <source>Gridlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Rutemønstre</translation>
     </message>
     <message>
         <source>1*1 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>1:1-linjer</translation>
     </message>
     <message>
         <source>2*2 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>2:2-linjer</translation>
     </message>
     <message>
         <source>Maximum resolution:</source>
-        <translation type="unfinished"></translation>
+        <translation>Maksimal oppløsning:</translation>
     </message>
     <message>
         <source>OptionPicLineEditBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionPicLineEditBtn</translation>
     </message>
     <message>
         <source>OptionVideoLineEditBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionVideoLineEditBtn</translation>
     </message>
     <message>
         <source>OptionFormatLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionFormatLabel</translation>
     </message>
     <message>
         <source>OptionFrame</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionFrame</translation>
     </message>
     <message>
         <source>PicOption</source>
-        <translation type="unfinished"></translation>
+        <translation>PicOption</translation>
     </message>
     <message>
         <source>VideoOption</source>
-        <translation type="unfinished"></translation>
+        <translation>VideoOption</translation>
     </message>
     <message>
         <source>OptionPicSelectableLineEdit</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionPicSelectableLineEdit</translation>
     </message>
     <message>
         <source>OptionVideoSelectableLineEdit</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionVideoSelectableLineEdit</translation>
     </message>
     <message>
         <source>OptionInvalidDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>OptionInvalidDialog</translation>
     </message>
     <message>
         <source>SettingDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>SettingDialog</translation>
     </message>
     <message>
         <source>MainWindow</source>
-        <translation type="unfinished"></translation>
+        <translation>MainWindow</translation>
     </message>
     <message>
         <source>TitleBar</source>
-        <translation type="unfinished"></translation>
+        <translation>TitleBar</translation>
     </message>
     <message>
         <source>TitleMenu</source>
-        <translation type="unfinished"></translation>
+        <translation>TitleMenu</translation>
     </message>
     <message>
         <source>VideoPreviewWidget</source>
-        <translation type="unfinished"></translation>
+        <translation>VideoPreviewWidget</translation>
     </message>
     <message>
         <source>SelectBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>SelectBtn</translation>
     </message>
     <message>
         <source>PicVdBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>PicVdBtn</translation>
     </message>
     <message>
         <source>TakeVdEndBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>TakeVdEndBtn</translation>
     </message>
     <message>
         <source>ThumbnailPreview</source>
-        <translation type="unfinished"></translation>
+        <translation>ThumbnailPreview</translation>
     </message>
     <message>
         <source>ModeSwitchBox</source>
-        <translation type="unfinished"></translation>
+        <translation>ModeSwitchBox</translation>
     </message>
     <message>
         <source>SwitchRecordBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>SwitchRecordBtn</translation>
     </message>
     <message>
         <source>LeftBtnsBox</source>
-        <translation type="unfinished"></translation>
+        <translation>LeftBtnsBox</translation>
     </message>
     <message>
         <source>UnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>UnfoldBtn</translation>
     </message>
     <message>
         <source>FoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FoldBtn</translation>
     </message>
     <message>
         <source>FlashlightUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightUnfoldBtn</translation>
     </message>
     <message>
         <source>FlashlightFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightFoldBtn</translation>
     </message>
     <message>
         <source>FlashlightOnBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightOnBtn</translation>
     </message>
     <message>
         <source>FlashlightOffBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FlashlightOffBtn</translation>
     </message>
     <message>
         <source>DelayUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayUnfoldBtn</translation>
     </message>
     <message>
         <source>DelayFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayFoldBtn</translation>
     </message>
     <message>
         <source>DelayNoDelayBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>DelayNoDelayBtn</translation>
     </message>
     <message>
         <source>Delay3SecBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>Delay3SecBtn</translation>
     </message>
     <message>
         <source>Delay6SecBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>Delay6SecBtn</translation>
     </message>
     <message>
         <source>FiltersUnfoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersUnfoldBtn</translation>
     </message>
     <message>
         <source>FiltersFoldBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersFoldBtn</translation>
     </message>
     <message>
         <source>FiltersCloseBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>FiltersCloseBtn</translation>
     </message>
     <message>
         <source>ExposureBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>ExposureBtn</translation>
     </message>
     <message>
         <source>ExposureSlider</source>
-        <translation type="unfinished"></translation>
+        <translation>ExposureSlider</translation>
     </message>
     <message>
         <source>ShortcutCallMenu</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutCallMenu</translation>
     </message>
     <message>
         <source>ShortcutCopy</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutCopy</translation>
     </message>
     <message>
         <source>ShortcutDelete</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutDelete</translation>
     </message>
     <message>
         <source>ShortcutOpenFolder</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutOpenFolder</translation>
     </message>
     <message>
         <source>ShortcutPrint</source>
-        <translation type="unfinished"></translation>
+        <translation>ShortcutPrint</translation>
     </message>
     <message>
         <source>ViewShortCut</source>
-        <translation type="unfinished"></translation>
+        <translation>ViewShortCut</translation>
     </message>
     <message>
         <source>SpaceShortCut</source>
-        <translation type="unfinished"></translation>
+        <translation>SpaceShortCut</translation>
     </message>
     <message>
         <source>CloseDlg</source>
-        <translation type="unfinished"></translation>
+        <translation>CloseDlg</translation>
     </message>
     <message>
         <source>PrintDialog</source>
-        <translation type="unfinished"></translation>
+        <translation>PrintDialog</translation>
     </message>
     <message>
         <source>CancelBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>CancelBtn</translation>
     </message>
     <message>
         <source>CloseBtn</source>
-        <translation type="unfinished"></translation>
+        <translation>CloseBtn</translation>
     </message>
 </context>
 <context>
     <name>Shortcut</name>
     <message>
         <source>Camera</source>
-        <translation type="unfinished"></translation>
+        <translation>Kamera</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Innstillinger</translation>
     </message>
     <message>
         <source>Stop recording</source>
-        <translation type="unfinished"></translation>
+        <translation>Stopp opptak</translation>
     </message>
     <message>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopier</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Slett</translation>
     </message>
     <message>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Åpne</translation>
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriv ut</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>Hjelp</translation>
     </message>
     <message>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis snarveier</translation>
     </message>
     <message>
         <source>Stop taking photos</source>
-        <translation type="unfinished"></translation>
+        <translation>Stopp med å ta bilder</translation>
     </message>
     <message>
         <source>Context menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontekstmeny</translation>
     </message>
 </context>
 <context>
     <name>dc::Settings</name>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <source>mp4</source>
-        <translation type="unfinished"></translation>
+        <translation>mp4</translation>
     </message>
     <message>
         <source>webm</source>
-        <translation type="unfinished"></translation>
+        <translation>webm</translation>
     </message>
 </context>
 <context>
     <name>filterPreviewButton</name>
     <message>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Normal</translation>
     </message>
     <message>
         <source>Vivid</source>
-        <translation type="unfinished"></translation>
+        <translation>Vivid</translation>
     </message>
     <message>
         <source>Warm</source>
-        <translation type="unfinished"></translation>
+        <translation>Varm</translation>
     </message>
     <message>
         <source>Cold</source>
-        <translation type="unfinished"></translation>
+        <translation>Kold</translation>
     </message>
     <message>
         <source>Retro</source>
-        <translation type="unfinished"></translation>
+        <translation>Retro</translation>
     </message>
     <message>
         <source>Film</source>
-        <translation type="unfinished"></translation>
+        <translation>Films</translation>
     </message>
     <message>
         <source>Gray</source>
-        <translation type="unfinished"></translation>
+        <translation>Grå</translation>
     </message>
     <message>
         <source>B&amp;W</source>
-        <translation type="unfinished"></translation>
+        <translation>Svart og hvit</translation>
     </message>
 </context>
 <context>
     <name>takePhotoSettingAreaWidget</name>
     <message>
         <source>Flashlight</source>
-        <translation type="unfinished"></translation>
+        <translation>Lampe</translation>
     </message>
     <message>
         <source>On</source>
-        <translation type="unfinished"></translation>
+        <translation>På</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Av</translation>
     </message>
     <message>
         <source>Delay capture</source>
-        <translation type="unfinished"></translation>
+        <translation>Forsinket opptak</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter</translation>
     </message>
     <message>
         <source>Exposure</source>
-        <translation type="unfinished"></translation>
+        <translation>Utstråling</translation>
     </message>
 </context>
 <context>
     <name>videowidget</name>
     <message>
         <source>No webcam found</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen webkamera funnet</translation>
     </message>
     <message>
         <source>The webcam is in use</source>
-        <translation type="unfinished"></translation>
+        <translation>Webkameraen er i bruk</translation>
     </message>
     <message>
         <source>Your camera might not be turned on. If you need to use it, please check whether the hardware switch of the camera or the camera hotkey on the keyboard is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Kameraet er kanskje ikke slått på. Hvis du trenger å bruke det, må du sjekke om maskinvarebryteren til kameraet eller kamerahurtigtasten på tastaturet er aktivert</translation>
     </message>
 </context>
 </TS>
