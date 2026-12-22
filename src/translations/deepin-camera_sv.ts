@@ -132,7 +132,7 @@
     </message>
     <message>
         <source>File not saved</source>
-        <translation>Filen har inte sparats.</translation>
+        <translation>Filen har inte sparats</translation>
     </message>
     <message>
         <source>Save to:</source>
