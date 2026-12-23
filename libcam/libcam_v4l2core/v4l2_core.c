@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2009-2026 Paulo Assis <pj.assis@gmail.com>
+// SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 /*******************************************************************************#
 #           guvcview              http://guvcview.sourceforge.net               #
 #                                                                               #
@@ -1342,6 +1347,8 @@ v4l2_frame_buff_t *v4l2core_get_decoded_frame(v4l2_dev_t *vd)
 		if(decode_v4l2_frame(vd, frame) != E_OK)
 		{
 			fprintf(stderr, "V4L2_CORE: Error - Couldn't decode frame\n");
+			v4l2core_release_frame(vd, frame);
+			return NULL;
 		}
 	}
 	
