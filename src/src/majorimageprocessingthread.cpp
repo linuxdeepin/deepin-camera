@@ -1,5 +1,5 @@
 // Copyright (C) 2020 ~ 2021 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2023-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -143,8 +143,17 @@ void MajorImageProcessingThread::run()
     qDebug() << __func__;
     if (m_eEncodeEnv != QCamera_Env) {
         m_videoDevice = get_v4l2_device_handler();
-        v4l2core_start_stream(m_videoDevice);
+        int streamRet = v4l2core_start_stream(m_videoDevice);
+        if (streamRet != E_OK) {
+            fprintf(stderr, "camera: v4l2core_start_stream failed (%d)\n", streamRet);
+            m_stopped = 1;
+            emit reachMaxDelayedFrames();
+            return;
+        }
         int framedely = 0;
+        QElapsedTimer lastFrameTimer;
+        lastFrameTimer.start();
+        const int frameStallTimeoutMs = 3000;
         int64_t timespausestamp = 0;
         uint yuvsize = 0;
         uint rgbsize = 0;
@@ -191,6 +200,8 @@ void MajorImageProcessingThread::run()
                 v4l2_device_list_t *devlist = get_device_list();
                 set_device_name(devlist->list_devices[get_v4l2_device_handler()->this_device].name);
                 config_save(config_file.toLatin1().data());
+                framedely = 0;
+                lastFrameTimer.restart();
             }
 
             m_result = -1;
@@ -212,7 +223,7 @@ void MajorImageProcessingThread::run()
 
             if (m_frame == nullptr) {
                 framedely++;
-                if (framedely == MAX_DELAYED_FRAMES) {
+                if (framedely >= MAX_DELAYED_FRAMES || lastFrameTimer.elapsed() >= frameStallTimeoutMs) {
                     m_stopped = 1;
                     //发送设备中断信号
                     emit reachMaxDelayedFrames();
@@ -459,6 +470,7 @@ void MajorImageProcessingThread::run()
 
             m_result = 0;
             framedely = 0;
+            lastFrameTimer.restart();
             m_rwMtxImg.lock();
             if (m_stopped == 0) {
                 if (bUseRgb) {

@@ -1,3 +1,9 @@
+// SPDX-FileCopyrightText: 2009-2026 Paulo Assis <pj.assis@gmail.com>
+// SPDX-FileCopyrightText: 2009-2026 Nobuhiro Iwamatsu <iwamatsu@nigauri.org>
+// SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 /*******************************************************************************#
 #           guvcview              http://guvcview.sourceforge.net               #
 #                                                                               #
@@ -830,6 +836,8 @@ int decode_v4l2_frame(v4l2_dev_t *vd, v4l2_frame_buff_t *frame)
 			//}
             if(verbosity > 3)
                 fprintf(stderr, "V4L2_CORE: (jpeg decoder) decode frame of size %i\n", ret);
+            if (ret < 0)
+                return E_DECODE_ERR;
             if (ret >= 0)
             {
                 int real_w = 0;
