@@ -69,6 +69,12 @@
 #include <libavutil/pixdesc.h>
 #include <libavutil/hwcontext.h>
 
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+#define CODEC_CONTEXT_CHANNELS(ctx) ((ctx)->ch_layout.nb_channels)
+#else
+#define CODEC_CONTEXT_CHANNELS(ctx) ((ctx)->channels)
+#endif
+
 typedef enum _vaapi_status_t
 {
 	HW_VAAPI_OK = 0,
@@ -754,6 +760,12 @@ static encoder_audio_context_t *encoder_audio_init(encoder_context_t *encoder_ct
         return NULL;
     }
 #endif
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    if (!util->m_av_channel_layout_default || !util->m_av_channel_layout_copy) {
+        fprintf(stderr, "ENCODER: audio channel layout API unavailable\n");
+        return NULL;
+    }
+#endif
     encoder_audio_context_t *enc_audio_ctx = calloc(1, sizeof(*enc_audio_ctx));
     encoder_codec_data_t *data = calloc(1, sizeof(*data));
     if (!enc_audio_ctx || !data)
@@ -792,8 +804,12 @@ static encoder_audio_context_t *encoder_audio_init(encoder_context_t *encoder_ct
 
     ctx->time_base = (AVRational) {1, encoder_ctx->audio_samprate};
     ctx->sample_fmt = format;
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    util->m_av_channel_layout_default(&ctx->ch_layout, encoder_ctx->audio_channels);
+#else
     ctx->channels = encoder_ctx->audio_channels;
     ctx->channel_layout = ctx->channels == 1 ? AV_CH_LAYOUT_MONO : AV_CH_LAYOUT_STEREO;
+#endif
     if (libs->m_avcodec_open2(ctx, data->codec, NULL) < 0) {
         fprintf(stderr, "ENCODER: could not open audio codec\n");
         goto fail;
@@ -808,8 +824,15 @@ static encoder_audio_context_t *encoder_audio_init(encoder_context_t *encoder_ct
     data->frame->nb_samples = ctx->frame_size;
     data->frame->format = ctx->sample_fmt;
     data->frame->sample_rate = ctx->sample_rate;
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    if (util->m_av_channel_layout_copy(&data->frame->ch_layout, &ctx->ch_layout) < 0) {
+        fprintf(stderr, "ENCODER: could not copy audio channel layout\n");
+        goto fail;
+    }
+#else
     data->frame->channels = ctx->channels;
     data->frame->channel_layout = ctx->channel_layout;
+#endif
 
     enc_audio_ctx->avi_4cc = audio_defaults->avi_4cc;
     enc_audio_ctx->monotonic_pts = audio_defaults->monotonic_pts;
@@ -1432,10 +1455,19 @@ static int libav_send_encode(AVCodecContext *avctx, AVFrame *frame)
     if (frame) {
         if (avctx->codec_type == AVMEDIA_TYPE_AUDIO && frame->nb_samples != avctx->frame_size)
             fprintf(stderr, "ENCODER: audio samples differ from frame size\n");
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+        if (avctx->codec_type == AVMEDIA_TYPE_AUDIO && frame->ch_layout.nb_channels <= 0) {
+            fprintf(stderr, "ENCODER: no audio channels set in frame\n");
+            ret = getAvutil()->m_av_channel_layout_copy(&frame->ch_layout, &avctx->ch_layout);
+            if (ret < 0)
+                return ret;
+        }
+#else
         if (avctx->codec_type == AVMEDIA_TYPE_AUDIO && frame->channels <= 0) {
             fprintf(stderr, "ENCODER: no audio channels set in frame\n");
             frame->channels = avctx->channels;
         }
+#endif
         ret = getLoadLibsInstance()->m_avcodec_send_frame(avctx, frame);
         if (ret < 0) {
             //  fprintf(stderr, "ENCODER: avcodec_send_frame error (%i): %s\n", ret, av_err2str(ret));
@@ -1699,7 +1731,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
 
         int buffer_size = getAvutil()->m_av_samples_get_buffer_size(
                               NULL,
-                              audio_codec_data->codec_context->channels,
+                              CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                               audio_codec_data->codec_context->frame_size,
                               audio_codec_data->codec_context->sample_fmt,
                               align);
@@ -1707,7 +1739,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
         if (buffer_size <= 0) {
             fprintf(stderr, "ENCODER: (encoder_encode_audio) PCM av_samples_get_buffer_size error (%d): chan(%d) nb_samp(%d) samp_fmt(%d)\n",
                     buffer_size,
-                    audio_codec_data->codec_context->channels,
+                    CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                     audio_codec_data->codec_context->frame_size,
                     audio_codec_data->codec_context->sample_fmt);
 
@@ -1740,7 +1772,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
 
         int buffer_size = getAvutil()->m_av_samples_get_buffer_size(
                               NULL,
-                              audio_codec_data->codec_context->channels,
+                              CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                               audio_codec_data->frame->nb_samples,
                               audio_codec_data->codec_context->sample_fmt,
                               align);
@@ -1748,7 +1780,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
         if (buffer_size <= 0) {
             fprintf(stderr, "ENCODER: (encoder_encode_audio) av_samples_get_buffer_size error (%d): chan(%d) nb_samp(%d) samp_fmt(%d)\n",
                     buffer_size,
-                    audio_codec_data->codec_context->channels,
+                    CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                     audio_codec_data->frame->nb_samples,
                     audio_codec_data->codec_context->sample_fmt);
 
@@ -1759,7 +1791,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
         /*set the data pointers in frame*/
         ret = getLoadLibsInstance()->m_avcodec_fill_audio_frame(
                   audio_codec_data->frame,
-                  audio_codec_data->codec_context->channels,
+                  CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                   audio_codec_data->codec_context->sample_fmt,
                   (const uint8_t *) audio_data,
                   buffer_size,
@@ -1768,7 +1800,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
         if (ret < 0) {
             fprintf(stderr, "ENCODER: (encoder_encode_audio) avcodec_fill_audio_frame error (%d): chan(%d) nb_samp(%d) samp_fmt(%d) buff(%d bytes)\n",
                     ret,
-                    audio_codec_data->codec_context->channels,
+                    CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                     audio_codec_data->frame->nb_samples,
                     audio_codec_data->codec_context->sample_fmt,
                     buffer_size);

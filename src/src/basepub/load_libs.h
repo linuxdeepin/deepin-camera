@@ -230,6 +230,10 @@ typedef AVFrame *(*uos_av_frame_alloc)(void);
 typedef void (*uos_av_freep)(void *ptr);
 //void av_frame_unref(AVFrame *frame);
 typedef void (*uos_av_frame_unref)(AVFrame *frame);
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+typedef void (*uos_av_channel_layout_default)(AVChannelLayout *ch_layout, int nb_channels);
+typedef int (*uos_av_channel_layout_copy)(AVChannelLayout *dst, const AVChannelLayout *src);
+#endif
 //void av_free(void *ptr);
 typedef void (*uos_av_free)(void *ptr);
 /*int av_samples_get_buffer_size(int *linesize, int nb_channels, int nb_samples,
@@ -256,6 +260,10 @@ typedef struct _LoadAvutil {
     uos_av_frame_alloc m_av_frame_alloc;
     uos_av_freep m_av_freep;
     uos_av_frame_unref m_av_frame_unref;
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    uos_av_channel_layout_default m_av_channel_layout_default;
+    uos_av_channel_layout_copy m_av_channel_layout_copy;
+#endif
     uos_av_free m_av_free;
     uos_av_samples_get_buffer_size m_av_samples_get_buffer_size;
     uos_av_get_media_type_string m_av_get_media_type_string;//

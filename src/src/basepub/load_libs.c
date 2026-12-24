@@ -338,6 +338,12 @@ static LoadAvutil *newAvutil(void)
     PrintError();
     Avutil->m_av_frame_unref = (uos_av_frame_unref)dlsym(handle5, "av_frame_unref");
     PrintError();
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    Avutil->m_av_channel_layout_default = (uos_av_channel_layout_default)dlsym(handle5, "av_channel_layout_default");
+    PrintError();
+    Avutil->m_av_channel_layout_copy = (uos_av_channel_layout_copy)dlsym(handle5, "av_channel_layout_copy");
+    PrintError();
+#endif
     Avutil->m_av_free = (uos_av_free)dlsym(handle5, "av_free");
     PrintError();
     Avutil->m_av_samples_get_buffer_size = (uos_av_samples_get_buffer_size)dlsym(handle5, "av_samples_get_buffer_size");
