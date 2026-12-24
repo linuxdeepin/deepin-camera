@@ -391,7 +391,7 @@ audio_context_t *get_audio_context(void);
 /*
  * start the encoder thread
  * args:
- *   none
+ *   data - pointer to user data
  *
  * asserts:
  *   none

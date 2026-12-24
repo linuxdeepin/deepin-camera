@@ -63,7 +63,7 @@ public:
     //获取设备列表，进入设备数目为3分支
     v4l2_device_list_t *get_device_list_3();
     //开启线程打桩
-    int start_encoder_thread();
+    int start_encoder_thread(void *data);
     //MajorImageProcessingThread开始函数打桩
     void start();
 

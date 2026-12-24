@@ -623,7 +623,7 @@ int v4l2core_get_device_index(const char *videodevice);
 /*
  * check for new devices
  * args:
- *   none
+ *   vd - pointer to v4l2 device handler
  *
  * asserts:
  *   none
