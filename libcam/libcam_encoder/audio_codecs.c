@@ -38,9 +38,18 @@
 
 extern int verbosity;
 
+/* Older FFmpeg headers only define FF_PROFILE_* names. */
+#ifndef AV_PROFILE_UNKNOWN
+#define AV_PROFILE_UNKNOWN FF_PROFILE_UNKNOWN
+#define AV_PROFILE_AAC_MAIN FF_PROFILE_AAC_MAIN
+#define AV_PROFILE_AAC_LOW FF_PROFILE_AAC_LOW
+#define AV_PROFILE_AAC_SSR FF_PROFILE_AAC_SSR
+#define AV_PROFILE_AAC_LTP FF_PROFILE_AAC_LTP
+#endif
+
 /* AAC object types index: MAIN = 1; LOW = 2; SSR = 3; LTP = 4*/
 static int AAC_OBJ_TYPE[5] =
-	{ FF_PROFILE_UNKNOWN, FF_PROFILE_AAC_MAIN, FF_PROFILE_AAC_LOW, FF_PROFILE_AAC_SSR, FF_PROFILE_AAC_LTP };
+	{ AV_PROFILE_UNKNOWN, AV_PROFILE_AAC_MAIN, AV_PROFILE_AAC_LOW, AV_PROFILE_AAC_SSR, AV_PROFILE_AAC_LTP };
 /*-1 = reserved; 0 = freq. is writen explictly (increases header by 24 bits)*/
 static int AAC_SAMP_FREQ[16] =
 	{ 96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350, -1, -1, 0};
@@ -66,7 +75,7 @@ static audio_codec_t listSupCodecs[] = //list of software supported formats
 		.codec_id     = AV_CODEC_ID_PCM_F32LE,
 		.codec_name   = "pcm_f32le",
 		.sample_format = AV_SAMPLE_FMT_FLT,
-		.profile      = FF_PROFILE_UNKNOWN,
+		.profile      = AV_PROFILE_UNKNOWN,
 		.mkv_codpriv  = NULL,
 		.codpriv_size = 0,
 		.flags        = 0,
@@ -83,7 +92,7 @@ static audio_codec_t listSupCodecs[] = //list of software supported formats
 		.codec_id     = AV_CODEC_ID_MP2,
 		.codec_name   = "mp2",
 		.sample_format = AV_SAMPLE_FMT_S16,
-		.profile      = FF_PROFILE_UNKNOWN,
+		.profile      = AV_PROFILE_UNKNOWN,
 		.mkv_codpriv  = NULL,
 		.codpriv_size = 0,
 		.flags        = 0,
@@ -104,7 +113,7 @@ static audio_codec_t listSupCodecs[] = //list of software supported formats
 #else
 		.sample_format = AV_SAMPLE_FMT_S16,
 #endif
-		.profile      = FF_PROFILE_UNKNOWN,
+		.profile      = AV_PROFILE_UNKNOWN,
 		.mkv_codpriv  = NULL,
 		.codpriv_size = 0,
 		.flags        = 0,
@@ -125,7 +134,7 @@ static audio_codec_t listSupCodecs[] = //list of software supported formats
 #else
 		.sample_format = AV_SAMPLE_FMT_FLT,
 #endif
-		.profile      = FF_PROFILE_UNKNOWN,
+		.profile      = AV_PROFILE_UNKNOWN,
 		.mkv_codpriv  = NULL,
 		.codpriv_size = 0,
 		.flags        = 0,
@@ -146,7 +155,7 @@ static audio_codec_t listSupCodecs[] = //list of software supported formats
 #else
 		.sample_format = AV_SAMPLE_FMT_S16,
 #endif
-		.profile      = FF_PROFILE_AAC_LOW,
+		.profile      = AV_PROFILE_AAC_LOW,
 		.mkv_codpriv  = AAC_ESDS,
 		.codpriv_size = 2,
 		.flags        = 0,
@@ -167,7 +176,7 @@ static audio_codec_t listSupCodecs[] = //list of software supported formats
 #else
 		.sample_format = AV_SAMPLE_FMT_S16,
 #endif
-		.profile      = FF_PROFILE_UNKNOWN,
+		.profile      = AV_PROFILE_UNKNOWN,
 		.mkv_codpriv  =  NULL,
 		.codpriv_size =  0,
 		.flags        = 0,
@@ -418,7 +427,7 @@ int encoder_set_valid_audio_codec_list ()
 	int num_codecs = 0;
 	for ( ind = 0; ind < encoder_get_audio_codec_list_size(); ++ind)
 	{
-        AVCodec *codec = getLoadLibsInstance()->m_avcodec_find_encoder(listSupCodecs[ind].codec_id);
+        const AVCodec *codec = getLoadLibsInstance()->m_avcodec_find_encoder(listSupCodecs[ind].codec_id);
 		if (!codec)
 		{
 			printf("ENCODER: no audio codec detected for %s\n", listSupCodecs[ind].description);

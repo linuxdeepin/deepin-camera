@@ -1357,7 +1357,7 @@ void jpeg_close_decoder()
 
 typedef struct _codec_data_t
 {
-    AVCodec *codec;
+    const AVCodec *codec;
     AVCodecContext *context;
     AVFrame *picture;
     AVBufferRef *hw_device_ctx;    // hardware device context

@@ -19,11 +19,9 @@
 #include <libv4l2.h>
 #include <libudev.h>
 
-//AVCodec *avcodec_find_encoder(enum AVCodecID id);
-typedef AVCodec *(*uos_avcodec_find_encoder)(enum AVCodecID id);
-//AVCodec *avcodec_find_decoder(enum AVCodecID id);
-typedef AVCodec *(*uos_avcodec_find_decoder)(enum AVCodecID id);
-typedef AVCodec *(*uos_avcodec_find_encoder_by_name)(const char *name);
+typedef __typeof__(&avcodec_find_encoder) uos_avcodec_find_encoder;
+typedef __typeof__(&avcodec_find_decoder) uos_avcodec_find_decoder;
+typedef __typeof__(&avcodec_find_encoder_by_name) uos_avcodec_find_encoder_by_name;
 typedef AVCodecContext *(*uos_avcodec_alloc_context)(const AVCodec *codec);
 typedef void (*uos_avcodec_free_context)(AVCodecContext **avctx);
 typedef AVCodecContext *(*uos_avcodec_alloc_context3)(const AVCodec *codec);
@@ -79,7 +77,7 @@ typedef void (*uos_swr_free)(struct SwrContext **s);
 //void sws_freeContext(struct SwsContext *swsContext);
 typedef void (*uos_sws_freeContext)(struct SwsContext *swsContext);
 typedef int (*uos_avcodec_is_open)(AVCodecContext *s);
-typedef int (*uos_av_codec_is_encoder)( AVCodec *codec);
+typedef int (*uos_av_codec_is_encoder)(const AVCodec *codec);
     //----VAAPI------
 typedef int (*uos_av_hwdevice_ctx_create)(AVBufferRef **device_ctx, enum AVHWDeviceType type, const char *device, AVDictionary *opts, int flags);
 typedef AVBufferRef *(*uos_av_hwframe_ctx_alloc)( AVBufferRef *device_ctx );  //AVBufferRef *av_hwframe_ctx_alloc(AVBufferRef *device_ctx);
@@ -165,7 +163,7 @@ LoadLibs *getLoadLibsInstance();//饿汉式不支持延迟加载
 
 typedef int (*uos_avformat_open_input)(AVFormatContext **ps, const char *url, AVInputFormat *fmt, AVDictionary **options);
 typedef int (*uos_avformat_find_stream_info)(AVFormatContext *ic, AVDictionary **options);
-typedef int (*uos_av_find_best_stream)(AVFormatContext *ic, enum AVMediaType type, int wanted_stream_nb, int related_stream, AVCodec **decoder_ret, int flags);
+typedef __typeof__(&av_find_best_stream) uos_av_find_best_stream;
 typedef void (*uos_av_dump_format)(AVFormatContext *ic, int index, const char *url, int is_output);
 typedef void (*uos_avformat_close_input)(AVFormatContext **s);
 //int avformat_alloc_output_context2(AVFormatContext **ctx, AVOutputFormat *oformat,const char *format_name, const char *filename);

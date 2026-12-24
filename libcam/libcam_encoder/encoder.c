@@ -46,6 +46,7 @@
 #include <pciaccess.h>
 
 #include <va/va.h>
+#include <va/va_x11.h>
 
 #include "cameraconfig.h"
 #include "gviewencoder.h"
@@ -307,7 +308,7 @@ void /*__attribute__ ((destructor))*/ gviewencoder_fini()
  *
  * returns: 1 - sample format is supported; 0 - is not supported
  */
-static int encoder_check_audio_sample_fmt(AVCodec *codec, enum AVSampleFormat sample_fmt)
+static int encoder_check_audio_sample_fmt(const AVCodec *codec, enum AVSampleFormat sample_fmt)
 {
     const enum AVSampleFormat *p = codec->sample_fmts;
 
