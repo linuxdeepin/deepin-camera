@@ -515,10 +515,6 @@ static encoder_video_context_t *encoder_video_init(encoder_context_t *encoder_ct
 
     video_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(video_codec_data->codec);
 
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(
-        video_codec_data->codec_context,
-        video_codec_data->codec);
-
     if (video_codec_data->codec_context == NULL) {
         fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_video_init): %s\n", strerror(errno));
         exit(-1);
@@ -624,10 +620,8 @@ static encoder_video_context_t *encoder_video_init(encoder_context_t *encoder_ct
                    video_codec_data->codec,
                    &video_codec_data->private_options)) < 0) {
         fprintf(stderr, "ENCODER: could not open video codec (%s): %i - using raw input\n", video_defaults->codec_name, ret);
-        free(video_codec_data->codec_context);
-        video_codec_data->codec_context = NULL;
-        video_codec_data->codec = 0;
-        /*we will use raw data so free the codec data*/
+        getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
+        getAvutil()->m_av_dict_free(&video_codec_data->private_options);
         free(video_codec_data);
         video_defaults = encoder_get_video_codec_defaults(0);
         encoder_set_raw_video_input(encoder_ctx, video_defaults);
@@ -768,7 +762,6 @@ static encoder_audio_context_t *encoder_audio_init(encoder_context_t *encoder_ct
     }
 
     audio_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(audio_codec_data->codec);
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(audio_codec_data->codec_context, audio_codec_data->codec);
 
     if (audio_codec_data->codec_context == NULL) {
         fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_audio_init): %s\n", strerror(errno));
@@ -1974,8 +1967,7 @@ void encoder_close(encoder_context_t *encoder_ctx)
                 enc_video_ctx->flushed_buffers = 1;
             }
 
-            getLoadLibsInstance()->m_avcodec_close(video_codec_data->codec_context);
-            free(video_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
 
             getAvutil()->m_av_dict_free(&(video_codec_data->private_options));
 
@@ -2006,8 +1998,7 @@ void encoder_close(encoder_context_t *encoder_ctx)
         if (audio_codec_data) {
             getLoadLibsInstance()->m_avcodec_flush_buffers(audio_codec_data->codec_context);
 
-            getLoadLibsInstance()->m_avcodec_close(audio_codec_data->codec_context);
-            free(audio_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&audio_codec_data->codec_context);
 
             if (audio_codec_data->frame)
                 getAvutil()->m_av_frame_free(&audio_codec_data->frame);
@@ -2092,8 +2083,7 @@ void encoder_video_close(encoder_video_context_t *enc_video_ctx)
                 enc_video_ctx->flushed_buffers = 1;
             }
 
-            getLoadLibsInstance()->m_avcodec_close(video_codec_data->codec_context);
-            free(video_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
 
             getAvutil()->m_av_dict_free(&(video_codec_data->private_options));
 
@@ -2335,10 +2325,6 @@ static encoder_video_context_t *encoder_video_init_vaapi(encoder_context_t *enco
 
     video_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(video_codec_data->codec);
 
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(
-        video_codec_data->codec_context,
-        video_codec_data->codec);
-
     if (video_codec_data->codec_context == NULL) {
         fprintf(stderr, "ENCODER: FATAL memory allocation failure (e_ncoder_video_init): %s\n", strerror(errno));
         is_vaapi =  HW_VAAPI_FAIL7;
@@ -2451,25 +2437,18 @@ static encoder_video_context_t *encoder_video_init_vaapi(encoder_context_t *enco
 
 
     /* open codec*/
-   if ((ret = getLoadLibsInstance()->m_avcodec_open2(video_codec_data->codec_context,video_codec_data->codec,&video_codec_data->private_options)) < 0){
-        fprintf(stderr, "ENCODER: could not open video codec (%s): %i - using raw input\n", video_defaults->codec_name, ret);
-        free(video_codec_data->codec_context);
-        video_codec_data->codec_context = NULL;
-        video_codec_data->codec = 0;
-        /*we will use raw data so free the codec data*/
-        free(video_codec_data);
-        video_defaults = encoder_get_video_codec_defaults(0);
-        encoder_set_raw_video_input(encoder_ctx, video_defaults);
-
-        //alloc outbuf
-        if(enc_video_ctx->outbuf_size <= 0)
-         enc_video_ctx->outbuf_size = 240000;//1792
-        if(enc_video_ctx->outbuf != NULL)
-         free(enc_video_ctx->outbuf);
-        is_vaapi =  HW_VAAPI_FAIL9;
+    ret = getLoadLibsInstance()->m_avcodec_open2(video_codec_data->codec_context,
+                                              video_codec_data->codec,
+                                              &video_codec_data->private_options);
+    if (ret < 0) {
+        fprintf(stderr, "ENCODER: could not open VAAPI video codec: %i - trying software encoder\n", ret);
+        is_vaapi = HW_VAAPI_FAIL9;
+        getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
+        getAvutil()->m_av_dict_free(&video_codec_data->private_options);
         getAvutil()->m_av_buffer_unref(&hw_device_ctx);
-        fprintf(stderr, "FAIL to encoder_video_init_vaapi:%d.\n", is_vaapi);
         free(video_codec_data);
+        free(enc_video_ctx);
+        encoder_ctx->enc_video_ctx = NULL;
         return NULL;
     }
 

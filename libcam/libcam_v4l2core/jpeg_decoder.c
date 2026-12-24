@@ -1418,7 +1418,6 @@ int jpeg_init_decoder(int width, int height)
 
 #if LIBAVCODEC_VER_AT_LEAST(53,6)
     codec_data->context = getLoadLibsInstance()->m_avcodec_alloc_context3(codec_data->codec);
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3 (codec_data->context, codec_data->codec);
 #else
     codec_data->dec_ctx = getLoadLibsInstance()->m_avcodec_alloc_context();
     getLoadLibsInstance()->m_avcodec_get_context_defaults(codec_data->dec_ctx);
@@ -1480,8 +1479,7 @@ int jpeg_init_decoder(int width, int height)
         if (codec_data->hw_device_ctx) {
             getAvutil()->m_av_buffer_unref(&codec_data->hw_device_ctx);
         }
-        getLoadLibsInstance()->m_avcodec_close(codec_data->context);
-        free(codec_data->context);
+        getLoadLibsInstance()->m_avcodec_free_context(&codec_data->context);
         free(codec_data);
         free(jpeg_ctx);
         jpeg_ctx = NULL;
@@ -1710,9 +1708,7 @@ void jpeg_close_decoder()
 
     codec_data_t *codec_data = (codec_data_t *) jpeg_ctx->codec_data;
 
-    getLoadLibsInstance()->m_avcodec_close(codec_data->context);
-
-    free(codec_data->context);
+    getLoadLibsInstance()->m_avcodec_free_context(&codec_data->context);
 
 #if LIBAVCODEC_VER_AT_LEAST(55,28)
     getAvutil()->m_av_frame_free(&codec_data->picture);

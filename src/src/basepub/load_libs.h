@@ -25,14 +25,10 @@ typedef __typeof__(&avcodec_find_encoder_by_name) uos_avcodec_find_encoder_by_na
 typedef AVCodecContext *(*uos_avcodec_alloc_context)(const AVCodec *codec);
 typedef void (*uos_avcodec_free_context)(AVCodecContext **avctx);
 typedef AVCodecContext *(*uos_avcodec_alloc_context3)(const AVCodec *codec);
-//int avcodec_get_context_defaults3(AVCodecContext *s, const AVCodec *codec);
-typedef int (*uos_avcodec_get_context_defaults3)(AVCodecContext *s, const AVCodec *codec);
 //int avcodec_open2(AVCodecContext *avctx, const AVCodec *codec, AVDictionary **options);
 typedef int (*uos_avcodec_open2)(AVCodecContext *avctx, const AVCodec *codec, AVDictionary **options);
 //void avcodec_flush_buffers(AVCodecContext *avctx);
 typedef void (*uos_avcodec_flush_buffers)(AVCodecContext *avctx);
-//int avcodec_close(AVCodecContext *avctx);
-typedef int (*uos_avcodec_close)(AVCodecContext *avctx);
 //int avcodec_parameters_from_context(AVCodecParameters *par,const AVCodecContext *codec);
 typedef int (*uos_avcodec_parameters_from_context)(AVCodecParameters *par, const AVCodecContext *codec);
 //int avcodec_parameters_to_context(AVCodecContext *codec, const AVCodecParameters *par);
@@ -119,10 +115,8 @@ typedef struct _LoadLibs {
     uos_avcodec_alloc_context m_avcodec_alloc_context;
     uos_avcodec_free_context m_avcodec_free_context;
     uos_avcodec_alloc_context3 m_avcodec_alloc_context3;
-    uos_avcodec_get_context_defaults3 m_avcodec_get_context_defaults3;
     uos_avcodec_open2 m_avcodec_open2;
     uos_avcodec_flush_buffers m_avcodec_flush_buffers;
-    uos_avcodec_close m_avcodec_close;
     uos_avcodec_parameters_from_context m_avcodec_parameters_from_context;
     uos_avcodec_parameters_to_context m_avcodec_parameters_to_context;
     uos_avcodec_send_packet m_avcodec_send_packet;

@@ -51,8 +51,6 @@ static LoadLibs *newClass(void)
     PrintError();
     pLibs->m_avcodec_free_context = (uos_avcodec_free_context)dlsym(handle,"avcodec_free_context");
     PrintError();
-    pLibs->m_avcodec_get_context_defaults3 = (uos_avcodec_get_context_defaults3)dlsym(handle, "avcodec_get_context_defaults3");
-    PrintError();
 #else
     pLibs->m_avcodec_alloc_context = (uos_avcodec_alloc_context)dlsym(handle, "avcodec_alloc_context");
     PrintError();
@@ -104,8 +102,6 @@ static LoadLibs *newClass(void)
     pLibs->m_avcodec_open2 = (uos_avcodec_open2)dlsym(handle, "avcodec_open2");
     PrintError();
     pLibs->m_avcodec_flush_buffers = (uos_avcodec_flush_buffers)dlsym(handle, "avcodec_flush_buffers");
-    PrintError();
-    pLibs->m_avcodec_close = (uos_avcodec_close)dlsym(handle, "avcodec_close");
     PrintError();
     pLibs->m_avcodec_parameters_from_context = (uos_avcodec_parameters_from_context)dlsym(handle, "avcodec_parameters_from_context");
     PrintError();
