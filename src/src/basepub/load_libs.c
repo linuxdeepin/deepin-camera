@@ -101,6 +101,10 @@ static LoadLibs *newClass(void)
 
     pLibs->m_avcodec_open2 = (uos_avcodec_open2)dlsym(handle, "avcodec_open2");
     PrintError();
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+    pLibs->m_avcodec_get_supported_config = (uos_avcodec_get_supported_config)dlsym(handle, "avcodec_get_supported_config");
+    PrintError();
+#endif
     pLibs->m_avcodec_flush_buffers = (uos_avcodec_flush_buffers)dlsym(handle, "avcodec_flush_buffers");
     PrintError();
     pLibs->m_avcodec_parameters_from_context = (uos_avcodec_parameters_from_context)dlsym(handle, "avcodec_parameters_from_context");

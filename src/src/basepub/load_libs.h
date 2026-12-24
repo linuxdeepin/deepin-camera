@@ -27,6 +27,11 @@ typedef void (*uos_avcodec_free_context)(AVCodecContext **avctx);
 typedef AVCodecContext *(*uos_avcodec_alloc_context3)(const AVCodec *codec);
 //int avcodec_open2(AVCodecContext *avctx, const AVCodec *codec, AVDictionary **options);
 typedef int (*uos_avcodec_open2)(AVCodecContext *avctx, const AVCodec *codec, AVDictionary **options);
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+typedef int (*uos_avcodec_get_supported_config)(const AVCodecContext *avctx, const AVCodec *codec,
+                                               enum AVCodecConfig config, unsigned flags,
+                                               const void **out_configs, int *out_num_configs);
+#endif
 //void avcodec_flush_buffers(AVCodecContext *avctx);
 typedef void (*uos_avcodec_flush_buffers)(AVCodecContext *avctx);
 //int avcodec_parameters_from_context(AVCodecParameters *par,const AVCodecContext *codec);
@@ -116,6 +121,9 @@ typedef struct _LoadLibs {
     uos_avcodec_free_context m_avcodec_free_context;
     uos_avcodec_alloc_context3 m_avcodec_alloc_context3;
     uos_avcodec_open2 m_avcodec_open2;
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+    uos_avcodec_get_supported_config m_avcodec_get_supported_config;
+#endif
     uos_avcodec_flush_buffers m_avcodec_flush_buffers;
     uos_avcodec_parameters_from_context m_avcodec_parameters_from_context;
     uos_avcodec_parameters_to_context m_avcodec_parameters_to_context;
