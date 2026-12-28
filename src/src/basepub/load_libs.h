@@ -19,22 +19,21 @@
 #include <libv4l2.h>
 #include <libudev.h>
 
-//AVCodec *avcodec_find_encoder(enum AVCodecID id);
-typedef AVCodec *(*uos_avcodec_find_encoder)(enum AVCodecID id);
-//AVCodec *avcodec_find_decoder(enum AVCodecID id);
-typedef AVCodec *(*uos_avcodec_find_decoder)(enum AVCodecID id);
-typedef AVCodec *(*uos_avcodec_find_encoder_by_name)(const char *name);
+typedef __typeof__(&avcodec_find_encoder) uos_avcodec_find_encoder;
+typedef __typeof__(&avcodec_find_decoder) uos_avcodec_find_decoder;
+typedef __typeof__(&avcodec_find_encoder_by_name) uos_avcodec_find_encoder_by_name;
 typedef AVCodecContext *(*uos_avcodec_alloc_context)(const AVCodec *codec);
 typedef void (*uos_avcodec_free_context)(AVCodecContext **avctx);
 typedef AVCodecContext *(*uos_avcodec_alloc_context3)(const AVCodec *codec);
-//int avcodec_get_context_defaults3(AVCodecContext *s, const AVCodec *codec);
-typedef int (*uos_avcodec_get_context_defaults3)(AVCodecContext *s, const AVCodec *codec);
 //int avcodec_open2(AVCodecContext *avctx, const AVCodec *codec, AVDictionary **options);
 typedef int (*uos_avcodec_open2)(AVCodecContext *avctx, const AVCodec *codec, AVDictionary **options);
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+typedef int (*uos_avcodec_get_supported_config)(const AVCodecContext *avctx, const AVCodec *codec,
+                                               enum AVCodecConfig config, unsigned flags,
+                                               const void **out_configs, int *out_num_configs);
+#endif
 //void avcodec_flush_buffers(AVCodecContext *avctx);
 typedef void (*uos_avcodec_flush_buffers)(AVCodecContext *avctx);
-//int avcodec_close(AVCodecContext *avctx);
-typedef int (*uos_avcodec_close)(AVCodecContext *avctx);
 //int avcodec_parameters_from_context(AVCodecParameters *par,const AVCodecContext *codec);
 typedef int (*uos_avcodec_parameters_from_context)(AVCodecParameters *par, const AVCodecContext *codec);
 //int avcodec_parameters_to_context(AVCodecContext *codec, const AVCodecParameters *par);
@@ -79,7 +78,7 @@ typedef void (*uos_swr_free)(struct SwrContext **s);
 //void sws_freeContext(struct SwsContext *swsContext);
 typedef void (*uos_sws_freeContext)(struct SwsContext *swsContext);
 typedef int (*uos_avcodec_is_open)(AVCodecContext *s);
-typedef int (*uos_av_codec_is_encoder)( AVCodec *codec);
+typedef int (*uos_av_codec_is_encoder)(const AVCodec *codec);
     //----VAAPI------
 typedef int (*uos_av_hwdevice_ctx_create)(AVBufferRef **device_ctx, enum AVHWDeviceType type, const char *device, AVDictionary *opts, int flags);
 typedef AVBufferRef *(*uos_av_hwframe_ctx_alloc)( AVBufferRef *device_ctx );  //AVBufferRef *av_hwframe_ctx_alloc(AVBufferRef *device_ctx);
@@ -121,10 +120,11 @@ typedef struct _LoadLibs {
     uos_avcodec_alloc_context m_avcodec_alloc_context;
     uos_avcodec_free_context m_avcodec_free_context;
     uos_avcodec_alloc_context3 m_avcodec_alloc_context3;
-    uos_avcodec_get_context_defaults3 m_avcodec_get_context_defaults3;
     uos_avcodec_open2 m_avcodec_open2;
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+    uos_avcodec_get_supported_config m_avcodec_get_supported_config;
+#endif
     uos_avcodec_flush_buffers m_avcodec_flush_buffers;
-    uos_avcodec_close m_avcodec_close;
     uos_avcodec_parameters_from_context m_avcodec_parameters_from_context;
     uos_avcodec_parameters_to_context m_avcodec_parameters_to_context;
     uos_avcodec_send_packet m_avcodec_send_packet;
@@ -165,7 +165,7 @@ LoadLibs *getLoadLibsInstance();//饿汉式不支持延迟加载
 
 typedef int (*uos_avformat_open_input)(AVFormatContext **ps, const char *url, AVInputFormat *fmt, AVDictionary **options);
 typedef int (*uos_avformat_find_stream_info)(AVFormatContext *ic, AVDictionary **options);
-typedef int (*uos_av_find_best_stream)(AVFormatContext *ic, enum AVMediaType type, int wanted_stream_nb, int related_stream, AVCodec **decoder_ret, int flags);
+typedef __typeof__(&av_find_best_stream) uos_av_find_best_stream;
 typedef void (*uos_av_dump_format)(AVFormatContext *ic, int index, const char *url, int is_output);
 typedef void (*uos_avformat_close_input)(AVFormatContext **s);
 //int avformat_alloc_output_context2(AVFormatContext **ctx, AVOutputFormat *oformat,const char *format_name, const char *filename);
@@ -230,6 +230,10 @@ typedef AVFrame *(*uos_av_frame_alloc)(void);
 typedef void (*uos_av_freep)(void *ptr);
 //void av_frame_unref(AVFrame *frame);
 typedef void (*uos_av_frame_unref)(AVFrame *frame);
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+typedef void (*uos_av_channel_layout_default)(AVChannelLayout *ch_layout, int nb_channels);
+typedef int (*uos_av_channel_layout_copy)(AVChannelLayout *dst, const AVChannelLayout *src);
+#endif
 //void av_free(void *ptr);
 typedef void (*uos_av_free)(void *ptr);
 /*int av_samples_get_buffer_size(int *linesize, int nb_channels, int nb_samples,
@@ -256,6 +260,10 @@ typedef struct _LoadAvutil {
     uos_av_frame_alloc m_av_frame_alloc;
     uos_av_freep m_av_freep;
     uos_av_frame_unref m_av_frame_unref;
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    uos_av_channel_layout_default m_av_channel_layout_default;
+    uos_av_channel_layout_copy m_av_channel_layout_copy;
+#endif
     uos_av_free m_av_free;
     uos_av_samples_get_buffer_size m_av_samples_get_buffer_size;
     uos_av_get_media_type_string m_av_get_media_type_string;//

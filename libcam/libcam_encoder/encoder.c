@@ -46,6 +46,7 @@
 #include <pciaccess.h>
 
 #include <va/va.h>
+#include <va/va_x11.h>
 
 #include "cameraconfig.h"
 #include "gviewencoder.h"
@@ -67,6 +68,12 @@
 #include <libavcodec/avcodec.h>
 #include <libavutil/pixdesc.h>
 #include <libavutil/hwcontext.h>
+
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+#define CODEC_CONTEXT_CHANNELS(ctx) ((ctx)->ch_layout.nb_channels)
+#else
+#define CODEC_CONTEXT_CHANNELS(ctx) ((ctx)->channels)
+#endif
 
 typedef enum _vaapi_status_t
 {
@@ -296,28 +303,34 @@ void /*__attribute__ ((destructor))*/ gviewencoder_fini()
     encoder_clean_video_ring_buffer();
 }
 
-/*
- * check that a given sample format is supported by the encoder
- * args:
- *    codec - pointer to AVCodec
- *    sample_fmt - audio sample format
- *
- * assertions:
- *    none
- *
- * returns: 1 - sample format is supported; 0 - is not supported
- */
-static int encoder_check_audio_sample_fmt(AVCodec *codec, enum AVSampleFormat sample_fmt)
+/* Use a format that the capture path can supply, preferring the codec default. */
+static enum AVSampleFormat select_sample_format(const AVCodec *codec, enum AVSampleFormat preferred)
 {
-    const enum AVSampleFormat *p = codec->sample_fmts;
+    const enum AVSampleFormat *formats;
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+    const void *configs;
+    if (getLoadLibsInstance()->m_avcodec_get_supported_config(
+            NULL, codec, AV_CODEC_CONFIG_SAMPLE_FORMAT, 0, &configs, NULL) < 0)
+        return AV_SAMPLE_FMT_NONE;
+    formats = configs;
+#else
+    formats = codec->sample_fmts;
+#endif
+    if (!formats)
+        return preferred;
 
-    while (*p != AV_SAMPLE_FMT_NONE) {
-        if (*p == sample_fmt)
-            return 1;
-        p++;
+    const enum AVSampleFormat candidates[] = {
+        preferred, AV_SAMPLE_FMT_S16, AV_SAMPLE_FMT_S16P, AV_SAMPLE_FMT_FLT, AV_SAMPLE_FMT_FLTP
+    };
+    for (size_t i = 0; i < sizeof(candidates) / sizeof(candidates[0]); ++i) {
+        for (const enum AVSampleFormat *p = formats; *p != AV_SAMPLE_FMT_NONE; ++p) {
+            if (*p == candidates[i])
+                return *p;
+        }
     }
-    return 0;
+    return AV_SAMPLE_FMT_NONE;
 }
+
 /*
  * check that a given sample rate is supported by the encoder
  * args:
@@ -334,10 +347,23 @@ static int select_sample_rate(const AVCodec *codec, int sample_rate)
     const int *p;
     int best_samplerate = 0;
 
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+    const void *configs = NULL;
+
+    if (!getLoadLibsInstance()->m_avcodec_get_supported_config ||
+        getLoadLibsInstance()->m_avcodec_get_supported_config(
+            NULL, codec, AV_CODEC_CONFIG_SAMPLE_RATE, 0, &configs, NULL) < 0)
+        return sample_rate;
+
+    p = configs;
+    if (!p)
+        return sample_rate;
+#else
     if (!codec->supported_samplerates)
         return sample_rate;
 
     p = codec->supported_samplerates;
+#endif
     while (*p) {
         if (*p == sample_rate)
             return sample_rate;
@@ -347,6 +373,7 @@ static int select_sample_rate(const AVCodec *codec, int sample_rate)
     }
     return best_samplerate;
 }
+
 /*
  * video encoder initialization for raw input
  *  (don't set a codec but set the proper codec 4cc)
@@ -514,10 +541,6 @@ static encoder_video_context_t *encoder_video_init(encoder_context_t *encoder_ct
 
     video_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(video_codec_data->codec);
 
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(
-        video_codec_data->codec_context,
-        video_codec_data->codec);
-
     if (video_codec_data->codec_context == NULL) {
         fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_video_init): %s\n", strerror(errno));
         exit(-1);
@@ -623,10 +646,8 @@ static encoder_video_context_t *encoder_video_init(encoder_context_t *encoder_ct
                    video_codec_data->codec,
                    &video_codec_data->private_options)) < 0) {
         fprintf(stderr, "ENCODER: could not open video codec (%s): %i - using raw input\n", video_defaults->codec_name, ret);
-        free(video_codec_data->codec_context);
-        video_codec_data->codec_context = NULL;
-        video_codec_data->codec = 0;
-        /*we will use raw data so free the codec data*/
+        getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
+        getAvutil()->m_av_dict_free(&video_codec_data->private_options);
         free(video_codec_data);
         video_defaults = encoder_get_video_codec_defaults(0);
         encoder_set_raw_video_input(encoder_ctx, video_defaults);
@@ -731,72 +752,49 @@ static encoder_audio_context_t *encoder_audio_init(encoder_context_t *encoder_ct
         return NULL;
     }
 
-    /*alloc the encoder audio context*/
-    encoder_audio_context_t *enc_audio_ctx = calloc(1, sizeof(encoder_audio_context_t));
-    if (enc_audio_ctx == NULL) {
-        fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_audio_init): %s\n", strerror(errno));
-        exit(-1);
-    }
-
-    encoder_ctx->enc_audio_ctx = enc_audio_ctx;
-
-    enc_audio_ctx->flushed_buffers = 0;
-    enc_audio_ctx->flush_delayed_frames = 0;
-    enc_audio_ctx->flush_done = 0;
-
-    /*
-     * alloc the audio codec data
-     */
-    encoder_codec_data_t *audio_codec_data = calloc(1, sizeof(encoder_codec_data_t));
-
-    /*
-     * find the audio encoder
-     *   try specific codec (by name)
-     */
-    audio_codec_data->codec = getLoadLibsInstance()->m_avcodec_find_encoder_by_name(audio_defaults->codec_name);
-    /*if it fails try any codec with matching AV_CODEC_ID*/
-    if (!audio_codec_data->codec)
-        audio_codec_data->codec = getLoadLibsInstance()->m_avcodec_find_encoder(audio_defaults->codec_id);
-
-    if (!audio_codec_data->codec) {
-        fprintf(stderr, "ENCODER: audio codec (%i) not found\n", audio_defaults->codec_id);
-        free(audio_codec_data);
-        free(enc_audio_ctx);
-        encoder_ctx->enc_audio_ctx = NULL;
+    LoadLibs *libs = getLoadLibsInstance();
+    LoadAvutil *util = getAvutil();
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+    if (!libs->m_avcodec_get_supported_config) {
+        fprintf(stderr, "ENCODER: avcodec_get_supported_config unavailable\n");
         return NULL;
     }
+#endif
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    if (!util->m_av_channel_layout_default || !util->m_av_channel_layout_copy) {
+        fprintf(stderr, "ENCODER: audio channel layout API unavailable\n");
+        return NULL;
+    }
+#endif
+    encoder_audio_context_t *enc_audio_ctx = calloc(1, sizeof(*enc_audio_ctx));
+    encoder_codec_data_t *data = calloc(1, sizeof(*data));
+    if (!enc_audio_ctx || !data)
+        goto fail;
 
-    audio_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(audio_codec_data->codec);
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(audio_codec_data->codec_context, audio_codec_data->codec);
-
-    if (audio_codec_data->codec_context == NULL) {
-        fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_audio_init): %s\n", strerror(errno));
-        exit(-1);
+    data->codec = libs->m_avcodec_find_encoder_by_name(audio_defaults->codec_name);
+    if (!data->codec)
+        data->codec = libs->m_avcodec_find_encoder(audio_defaults->codec_id);
+    if (!data->codec) {
+        fprintf(stderr, "ENCODER: audio codec (%i) not found\n", audio_defaults->codec_id);
+        goto fail;
     }
 
-    /*defaults*/
-    enc_audio_ctx->avi_4cc = audio_defaults->avi_4cc;
+    enum AVSampleFormat format = select_sample_format(data->codec, audio_defaults->sample_format);
+    if (format == AV_SAMPLE_FMT_NONE) {
+        fprintf(stderr, "ENCODER: unsupported audio sample format\n");
+        goto fail;
+    }
 
-    audio_codec_data->codec_context->bit_rate = audio_defaults->bit_rate;
-    audio_codec_data->codec_context->profile = audio_defaults->profile; /*for AAC*/
+    AVCodecContext *ctx = libs->m_avcodec_alloc_context3(data->codec);
+    if (!ctx)
+        goto fail;
+    data->codec_context = ctx;
+    ctx->bit_rate = audio_defaults->bit_rate;
+    ctx->profile = audio_defaults->profile;
+    ctx->flags |= audio_defaults->flags;
+    ctx->sample_rate = encoder_ctx->audio_samprate;
 
-    audio_codec_data->codec_context->flags |= audio_defaults->flags;
-
-    audio_codec_data->codec_context->sample_rate = encoder_ctx->audio_samprate;
-    audio_codec_data->codec_context->channels = encoder_ctx->audio_channels;
-
-    if (encoder_ctx->audio_channels < 2)
-        audio_codec_data->codec_context->channel_layout = AV_CH_LAYOUT_MONO;
-    else
-        audio_codec_data->codec_context->channel_layout = AV_CH_LAYOUT_STEREO;
-
-    audio_codec_data->codec_context->cutoff = 0; /*automatic*/
-
-    audio_codec_data->codec_context->codec_id = audio_defaults->codec_id;
-
-    audio_codec_data->codec_context->codec_type = AVMEDIA_TYPE_AUDIO;
-
-    int best_samprate = select_sample_rate(audio_codec_data->codec, encoder_ctx->audio_samprate);
+    int best_samprate = select_sample_rate(data->codec, encoder_ctx->audio_samprate);
 
     if (best_samprate != encoder_ctx->audio_samprate) {
         fprintf(stderr, "ENCODER: audio codec doesn't support sample rate = %i (best is %i)\n",
@@ -804,131 +802,61 @@ static encoder_audio_context_t *encoder_audio_init(encoder_context_t *encoder_ct
         encoder_ctx->audio_samprate = best_samprate;
     }
 
-    audio_codec_data->codec_context->time_base = (AVRational) {1, encoder_ctx->audio_samprate};
-
-    /*check if codec supports sample format*/
-    if (!encoder_check_audio_sample_fmt(audio_codec_data->codec, audio_defaults->sample_format)) {
-        switch (audio_defaults->sample_format) {
-        case AV_SAMPLE_FMT_S16:
-            if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_S16P)) {
-                fprintf(stderr, "ENCODER: changing sample format (S16 -> S16P)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_S16P;
-            } else if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_FLT)) {
-                fprintf(stderr, "ENCODER: changing sample format (S16 -> FLT)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_FLT;
-            } else if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_FLTP)) {
-                fprintf(stderr, "ENCODER: changing sample format (S16 -> FLTP)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_FLTP;
-            } else {
-                fprintf(stderr, "ENCODER: could not open audio codec: no supported sample format\n");
-                free(audio_codec_data->codec_context);
-                free(audio_codec_data);
-                free(enc_audio_ctx);
-                encoder_ctx->enc_audio_ctx = NULL;
-                return NULL;
-            }
-            break;
-
-        case AV_SAMPLE_FMT_FLT:
-            if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_S16)) {
-                fprintf(stderr, "ENCODER: changing sample format (FLT -> S16)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_S16;
-            } else if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_S16P)) {
-                fprintf(stderr, "ENCODER: changing sample format (FLT -> S16P)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_S16P;
-            } else if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_FLTP)) {
-                fprintf(stderr, "ENCODER: changing sample format (FLT -> FLTP)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_FLTP;
-            } else {
-                fprintf(stderr, "ENCODER: could not open audio codec: no supported sample format\n");
-                free(audio_codec_data->codec_context);
-                free(audio_codec_data);
-                free(enc_audio_ctx);
-                encoder_ctx->enc_audio_ctx = NULL;
-                return NULL;
-            }
-            break;
-
-        case AV_SAMPLE_FMT_FLTP:
-            if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_S16)) {
-                fprintf(stderr, "ENCODER: changing sample format (FLTP -> S16)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_S16;
-            } else if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_S16P)) {
-                fprintf(stderr, "ENCODER: changing sample format (FLTP -> S16P)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_S16P;
-            } else if (encoder_check_audio_sample_fmt(audio_codec_data->codec, AV_SAMPLE_FMT_FLT)) {
-                fprintf(stderr, "ENCODER: changing sample format (FLTP -> FLT)\n");
-                audio_defaults->sample_format = AV_SAMPLE_FMT_FLT;
-            } else {
-                fprintf(stderr, "ENCODER: could not open audio codec: no supported sample format\n");
-                free(audio_codec_data->codec_context);
-                free(audio_codec_data);
-                free(enc_audio_ctx);
-                encoder_ctx->enc_audio_ctx = NULL;
-                return NULL;
-            }
-            break;
-        }
-    }
-
-    audio_codec_data->codec_context->sample_fmt = audio_defaults->sample_format;
-
-    /* open codec*/
-    if (getLoadLibsInstance()->m_avcodec_open2(
-            audio_codec_data->codec_context,
-            audio_codec_data->codec, NULL) < 0) {
+    ctx->time_base = (AVRational) {1, encoder_ctx->audio_samprate};
+    ctx->sample_fmt = format;
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    util->m_av_channel_layout_default(&ctx->ch_layout, encoder_ctx->audio_channels);
+#else
+    ctx->channels = encoder_ctx->audio_channels;
+    ctx->channel_layout = ctx->channels == 1 ? AV_CH_LAYOUT_MONO : AV_CH_LAYOUT_STEREO;
+#endif
+    if (libs->m_avcodec_open2(ctx, data->codec, NULL) < 0) {
         fprintf(stderr, "ENCODER: could not open audio codec\n");
-        free(audio_codec_data->codec_context);
-        free(audio_codec_data);
-        free(enc_audio_ctx);
-        encoder_ctx->enc_audio_ctx = NULL;
-        return NULL;
+        goto fail;
     }
 
-    /* the codec gives us the frame size, in samples */
-    int frame_size = audio_codec_data->codec_context->frame_size;
-    if (frame_size <= 0) {
-        frame_size = 1152; /*default value*/
-        audio_codec_data->codec_context->frame_size = frame_size;
+    if (ctx->frame_size <= 0)
+        ctx->frame_size = 1152;
+    data->frame = util->m_av_frame_alloc();
+    data->outpkt = libs->m_av_packet_alloc();
+    if (!data->frame || !data->outpkt)
+        goto fail;
+    data->frame->nb_samples = ctx->frame_size;
+    data->frame->format = ctx->sample_fmt;
+    data->frame->sample_rate = ctx->sample_rate;
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    if (util->m_av_channel_layout_copy(&data->frame->ch_layout, &ctx->ch_layout) < 0) {
+        fprintf(stderr, "ENCODER: could not copy audio channel layout\n");
+        goto fail;
     }
-    if (verbosity > 0)
-        printf("ENCODER: Audio frame size is %d frames for selected codec\n", frame_size);
+#else
+    data->frame->channels = ctx->channels;
+    data->frame->channel_layout = ctx->channel_layout;
+#endif
 
+    enc_audio_ctx->avi_4cc = audio_defaults->avi_4cc;
     enc_audio_ctx->monotonic_pts = audio_defaults->monotonic_pts;
-
-    /*alloc outbuf*/
     enc_audio_ctx->outbuf_size = 240000;
-    enc_audio_ctx->outbuf = calloc(enc_audio_ctx->outbuf_size, sizeof(uint8_t));
-    if (enc_audio_ctx->outbuf == NULL) {
-        fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_audio_init): %s\n", strerror(errno));
-        exit(-1);
+    enc_audio_ctx->outbuf = calloc(enc_audio_ctx->outbuf_size, 1);
+    if (!enc_audio_ctx->outbuf)
+        goto fail;
+
+    enc_audio_ctx->codec_data = data;
+    encoder_ctx->enc_audio_ctx = enc_audio_ctx;
+    return enc_audio_ctx;
+
+fail:
+    if (data) {
+        if (data->outpkt)
+            libs->m_av_packet_free(&data->outpkt);
+        if (data->frame)
+            util->m_av_frame_free(&data->frame);
+        if (data->codec_context)
+            libs->m_avcodec_free_context(&data->codec_context);
+        free(data);
     }
-
-    audio_codec_data->frame = getAvutil()->m_av_frame_alloc();
-
-    if (audio_codec_data->frame == NULL) {
-        fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_audio_init): %s\n", strerror(errno));
-        exit(-1);
-    }
-
-    getAvutil()->m_av_frame_unref(audio_codec_data->frame);
-
-    audio_codec_data->outpkt = getLoadLibsInstance()->m_av_packet_alloc();
-
-    if (audio_codec_data->outpkt == NULL) {
-        fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_audio_init): %s\n", strerror(errno));
-        exit(-1);
-    }
-
-    audio_codec_data->frame->nb_samples = frame_size;
-    audio_codec_data->frame->format = audio_defaults->sample_format;
-    audio_codec_data->frame->channels = audio_codec_data->codec_context->channels;
-    audio_codec_data->frame->channel_layout = audio_codec_data->codec_context->channel_layout;
-
-    /*set codec data in encoder context*/
-    enc_audio_ctx->codec_data = (void *) audio_codec_data;
-
-    return (enc_audio_ctx);
+    free(enc_audio_ctx);
+    return NULL;
 #endif
 }
 
@@ -1527,10 +1455,19 @@ static int libav_send_encode(AVCodecContext *avctx, AVFrame *frame)
     if (frame) {
         if (avctx->codec_type == AVMEDIA_TYPE_AUDIO && frame->nb_samples != avctx->frame_size)
             fprintf(stderr, "ENCODER: audio samples differ from frame size\n");
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+        if (avctx->codec_type == AVMEDIA_TYPE_AUDIO && frame->ch_layout.nb_channels <= 0) {
+            fprintf(stderr, "ENCODER: no audio channels set in frame\n");
+            ret = getAvutil()->m_av_channel_layout_copy(&frame->ch_layout, &avctx->ch_layout);
+            if (ret < 0)
+                return ret;
+        }
+#else
         if (avctx->codec_type == AVMEDIA_TYPE_AUDIO && frame->channels <= 0) {
             fprintf(stderr, "ENCODER: no audio channels set in frame\n");
             frame->channels = avctx->channels;
         }
+#endif
         ret = getLoadLibsInstance()->m_avcodec_send_frame(avctx, frame);
         if (ret < 0) {
             //  fprintf(stderr, "ENCODER: avcodec_send_frame error (%i): %s\n", ret, av_err2str(ret));
@@ -1794,7 +1731,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
 
         int buffer_size = getAvutil()->m_av_samples_get_buffer_size(
                               NULL,
-                              audio_codec_data->codec_context->channels,
+                              CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                               audio_codec_data->codec_context->frame_size,
                               audio_codec_data->codec_context->sample_fmt,
                               align);
@@ -1802,7 +1739,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
         if (buffer_size <= 0) {
             fprintf(stderr, "ENCODER: (encoder_encode_audio) PCM av_samples_get_buffer_size error (%d): chan(%d) nb_samp(%d) samp_fmt(%d)\n",
                     buffer_size,
-                    audio_codec_data->codec_context->channels,
+                    CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                     audio_codec_data->codec_context->frame_size,
                     audio_codec_data->codec_context->sample_fmt);
 
@@ -1835,7 +1772,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
 
         int buffer_size = getAvutil()->m_av_samples_get_buffer_size(
                               NULL,
-                              audio_codec_data->codec_context->channels,
+                              CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                               audio_codec_data->frame->nb_samples,
                               audio_codec_data->codec_context->sample_fmt,
                               align);
@@ -1843,7 +1780,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
         if (buffer_size <= 0) {
             fprintf(stderr, "ENCODER: (encoder_encode_audio) av_samples_get_buffer_size error (%d): chan(%d) nb_samp(%d) samp_fmt(%d)\n",
                     buffer_size,
-                    audio_codec_data->codec_context->channels,
+                    CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                     audio_codec_data->frame->nb_samples,
                     audio_codec_data->codec_context->sample_fmt);
 
@@ -1854,7 +1791,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
         /*set the data pointers in frame*/
         ret = getLoadLibsInstance()->m_avcodec_fill_audio_frame(
                   audio_codec_data->frame,
-                  audio_codec_data->codec_context->channels,
+                  CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                   audio_codec_data->codec_context->sample_fmt,
                   (const uint8_t *) audio_data,
                   buffer_size,
@@ -1863,7 +1800,7 @@ int encoder_encode_audio(encoder_context_t *encoder_ctx, void *audio_data)
         if (ret < 0) {
             fprintf(stderr, "ENCODER: (encoder_encode_audio) avcodec_fill_audio_frame error (%d): chan(%d) nb_samp(%d) samp_fmt(%d) buff(%d bytes)\n",
                     ret,
-                    audio_codec_data->codec_context->channels,
+                    CODEC_CONTEXT_CHANNELS(audio_codec_data->codec_context),
                     audio_codec_data->frame->nb_samples,
                     audio_codec_data->codec_context->sample_fmt,
                     buffer_size);
@@ -1973,8 +1910,7 @@ void encoder_close(encoder_context_t *encoder_ctx)
                 enc_video_ctx->flushed_buffers = 1;
             }
 
-            getLoadLibsInstance()->m_avcodec_close(video_codec_data->codec_context);
-            free(video_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
 
             getAvutil()->m_av_dict_free(&(video_codec_data->private_options));
 
@@ -2005,8 +1941,7 @@ void encoder_close(encoder_context_t *encoder_ctx)
         if (audio_codec_data) {
             getLoadLibsInstance()->m_avcodec_flush_buffers(audio_codec_data->codec_context);
 
-            getLoadLibsInstance()->m_avcodec_close(audio_codec_data->codec_context);
-            free(audio_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&audio_codec_data->codec_context);
 
             if (audio_codec_data->frame)
                 getAvutil()->m_av_frame_free(&audio_codec_data->frame);
@@ -2091,8 +2026,7 @@ void encoder_video_close(encoder_video_context_t *enc_video_ctx)
                 enc_video_ctx->flushed_buffers = 1;
             }
 
-            getLoadLibsInstance()->m_avcodec_close(video_codec_data->codec_context);
-            free(video_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
 
             getAvutil()->m_av_dict_free(&(video_codec_data->private_options));
 
@@ -2334,10 +2268,6 @@ static encoder_video_context_t *encoder_video_init_vaapi(encoder_context_t *enco
 
     video_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(video_codec_data->codec);
 
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(
-        video_codec_data->codec_context,
-        video_codec_data->codec);
-
     if (video_codec_data->codec_context == NULL) {
         fprintf(stderr, "ENCODER: FATAL memory allocation failure (e_ncoder_video_init): %s\n", strerror(errno));
         is_vaapi =  HW_VAAPI_FAIL7;
@@ -2450,25 +2380,18 @@ static encoder_video_context_t *encoder_video_init_vaapi(encoder_context_t *enco
 
 
     /* open codec*/
-   if ((ret = getLoadLibsInstance()->m_avcodec_open2(video_codec_data->codec_context,video_codec_data->codec,&video_codec_data->private_options)) < 0){
-        fprintf(stderr, "ENCODER: could not open video codec (%s): %i - using raw input\n", video_defaults->codec_name, ret);
-        free(video_codec_data->codec_context);
-        video_codec_data->codec_context = NULL;
-        video_codec_data->codec = 0;
-        /*we will use raw data so free the codec data*/
-        free(video_codec_data);
-        video_defaults = encoder_get_video_codec_defaults(0);
-        encoder_set_raw_video_input(encoder_ctx, video_defaults);
-
-        //alloc outbuf
-        if(enc_video_ctx->outbuf_size <= 0)
-         enc_video_ctx->outbuf_size = 240000;//1792
-        if(enc_video_ctx->outbuf != NULL)
-         free(enc_video_ctx->outbuf);
-        is_vaapi =  HW_VAAPI_FAIL9;
+    ret = getLoadLibsInstance()->m_avcodec_open2(video_codec_data->codec_context,
+                                              video_codec_data->codec,
+                                              &video_codec_data->private_options);
+    if (ret < 0) {
+        fprintf(stderr, "ENCODER: could not open VAAPI video codec: %i - trying software encoder\n", ret);
+        is_vaapi = HW_VAAPI_FAIL9;
+        getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
+        getAvutil()->m_av_dict_free(&video_codec_data->private_options);
         getAvutil()->m_av_buffer_unref(&hw_device_ctx);
-        fprintf(stderr, "FAIL to encoder_video_init_vaapi:%d.\n", is_vaapi);
         free(video_codec_data);
+        free(enc_video_ctx);
+        encoder_ctx->enc_video_ctx = NULL;
         return NULL;
     }
 

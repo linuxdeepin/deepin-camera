@@ -6,6 +6,7 @@
 #include "ddlog.h"
 using namespace DDLog;
 extern "C" {
+#include <libavcodec/avcodec.h>
 #include "camview.h"
 #include "v4l2_formats.h"
 }
@@ -108,11 +109,10 @@ static bool CheckFFmpegEnv()
         return false;
     }
     qCDebug(appLog) << "The libavcodec is loaded successfully.";
-    typedef AVCodec *(*p_avcodec_find_encoder)(enum AVCodecID id);
-    p_avcodec_find_encoder m_avcodec_find_encoder = nullptr;
-    m_avcodec_find_encoder = reinterpret_cast<p_avcodec_find_encoder>(libavcodec.resolve("avcodec_find_encoder"));
+    auto m_avcodec_find_encoder = reinterpret_cast<decltype(&avcodec_find_encoder)>(
+        libavcodec.resolve("avcodec_find_encoder"));
 
-    AVCodec *pCodec = nullptr;
+    const AVCodec *pCodec = nullptr;
     if (m_avcodec_find_encoder)
         pCodec = m_avcodec_find_encoder(AV_CODEC_ID_H264);
 

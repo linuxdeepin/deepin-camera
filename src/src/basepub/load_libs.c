@@ -51,8 +51,6 @@ static LoadLibs *newClass(void)
     PrintError();
     pLibs->m_avcodec_free_context = (uos_avcodec_free_context)dlsym(handle,"avcodec_free_context");
     PrintError();
-    pLibs->m_avcodec_get_context_defaults3 = (uos_avcodec_get_context_defaults3)dlsym(handle, "avcodec_get_context_defaults3");
-    PrintError();
 #else
     pLibs->m_avcodec_alloc_context = (uos_avcodec_alloc_context)dlsym(handle, "avcodec_alloc_context");
     PrintError();
@@ -103,9 +101,11 @@ static LoadLibs *newClass(void)
 
     pLibs->m_avcodec_open2 = (uos_avcodec_open2)dlsym(handle, "avcodec_open2");
     PrintError();
-    pLibs->m_avcodec_flush_buffers = (uos_avcodec_flush_buffers)dlsym(handle, "avcodec_flush_buffers");
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+    pLibs->m_avcodec_get_supported_config = (uos_avcodec_get_supported_config)dlsym(handle, "avcodec_get_supported_config");
     PrintError();
-    pLibs->m_avcodec_close = (uos_avcodec_close)dlsym(handle, "avcodec_close");
+#endif
+    pLibs->m_avcodec_flush_buffers = (uos_avcodec_flush_buffers)dlsym(handle, "avcodec_flush_buffers");
     PrintError();
     pLibs->m_avcodec_parameters_from_context = (uos_avcodec_parameters_from_context)dlsym(handle, "avcodec_parameters_from_context");
     PrintError();
@@ -338,6 +338,12 @@ static LoadAvutil *newAvutil(void)
     PrintError();
     Avutil->m_av_frame_unref = (uos_av_frame_unref)dlsym(handle5, "av_frame_unref");
     PrintError();
+#if LIBAVCODEC_VERSION_MAJOR >= 61
+    Avutil->m_av_channel_layout_default = (uos_av_channel_layout_default)dlsym(handle5, "av_channel_layout_default");
+    PrintError();
+    Avutil->m_av_channel_layout_copy = (uos_av_channel_layout_copy)dlsym(handle5, "av_channel_layout_copy");
+    PrintError();
+#endif
     Avutil->m_av_free = (uos_av_free)dlsym(handle5, "av_free");
     PrintError();
     Avutil->m_av_samples_get_buffer_size = (uos_av_samples_get_buffer_size)dlsym(handle5, "av_samples_get_buffer_size");

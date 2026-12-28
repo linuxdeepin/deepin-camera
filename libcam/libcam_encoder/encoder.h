@@ -155,7 +155,7 @@ int64_t get_video_pause_timestamp(void);
  * need to export any of it's symbols in the public API
  */
 typedef struct _encoder_codec_data_t {
-    AVCodec *codec;
+    const AVCodec *codec;
     AVDictionary *private_options;
     AVCodecContext *codec_context;
     AVFrame *frame;
