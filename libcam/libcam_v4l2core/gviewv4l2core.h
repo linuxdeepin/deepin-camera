@@ -623,14 +623,14 @@ int v4l2core_get_device_index(const char *videodevice);
 /*
  * check for new devices
  * args:
- *   none
+ *   vd - pointer to v4l2 device handler
  *
  * asserts:
  *   none
  *
  * returns: true(1) if device list was updated, false(0) otherwise
  */
-int v4l2core_check_device_list_events();
+int v4l2core_check_device_list_events(v4l2_dev_t *vd);
 
 /*
  * check for control events

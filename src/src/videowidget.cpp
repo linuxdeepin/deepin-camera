@@ -1646,7 +1646,7 @@ void videowidget::startTakeVideo()
             if (DataManager::instance()->encodeEnv() == FFmpeg_Env) {
                 set_video_path(m_saveVdFolder.toStdString().c_str());
                 set_video_name(DataManager::instance()->getstrFileName().toStdString().c_str());
-                start_encoder_thread();
+                start_encoder_thread(NULL);
             } else if (DataManager::instance()->encodeEnv() == GStreamer_Env) {
                 QString recordFileName = m_saveVdFolder + "/" + DataManager::instance()->getstrFileName();
                 if (!m_videoWriter)

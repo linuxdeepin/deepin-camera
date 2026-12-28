@@ -171,7 +171,7 @@ v4l2_device_list_t *Stub_Function::get_device_list_3()
 
 }
 
-int Stub_Function::start_encoder_thread()
+int Stub_Function::start_encoder_thread(void *)
 {
     return 0;
 }
