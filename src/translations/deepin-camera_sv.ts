@@ -172,7 +172,7 @@
     </message>
     <message>
         <source>Flashlight</source>
-        <translation>Blixt</translation>
+        <translation>Blixtbelysning</translation>
     </message>
     <message>
         <source>Gridlines</source>
@@ -180,11 +180,11 @@
     </message>
     <message>
         <source>1*1 lines</source>
-        <translation>1 × 1 rutnät</translation>
+        <translation>Rutnät 1 × 1</translation>
     </message>
     <message>
         <source>2*2 lines</source>
-        <translation>2 × 2 rutnät</translation>
+        <translation>Rutnät 2 × 2</translation>
     </message>
     <message>
         <source>Maximum resolution:</source>
@@ -307,7 +307,7 @@
     <name>takePhotoSettingAreaWidget</name>
     <message>
         <source>Flashlight</source>
-        <translation>Blixt</translation>
+        <translation>Blixtbelysning</translation>
     </message>
     <message>
         <source>On</source>
