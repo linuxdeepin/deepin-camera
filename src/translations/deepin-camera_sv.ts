@@ -180,11 +180,11 @@
     </message>
     <message>
         <source>1*1 lines</source>
-        <translation>Rutnät 1 × 1</translation>
+        <translation>1 × 1 rutnät</translation>
     </message>
     <message>
         <source>2*2 lines</source>
-        <translation>Rutnät 2 × 2</translation>
+        <translation>2 × 2 rutnät</translation>
     </message>
     <message>
         <source>Maximum resolution:</source>
@@ -276,15 +276,15 @@
     </message>
     <message>
         <source>Vivid</source>
-        <translation>Färgstark</translation>
+        <translation>Livliga färger</translation>
     </message>
     <message>
         <source>Warm</source>
-        <translation>Varm</translation>
+        <translation>Varma färger</translation>
     </message>
     <message>
         <source>Cold</source>
-        <translation>Kall</translation>
+        <translation>Kalla färger</translation>
     </message>
     <message>
         <source>Retro</source>
