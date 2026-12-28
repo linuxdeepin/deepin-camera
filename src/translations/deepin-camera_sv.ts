@@ -227,7 +227,7 @@
     </message>
     <message>
         <source>Display shortcuts</source>
-        <translation>Visa kortkommandon</translation>
+        <translation>Visa snabbtangenter</translation>
     </message>
     <message>
         <source>Stop taking photos</source>
@@ -276,7 +276,7 @@
     </message>
     <message>
         <source>Vivid</source>
-        <translation>Livfull</translation>
+        <translation>Färgstark</translation>
     </message>
     <message>
         <source>Warm</source>
