@@ -64,7 +64,7 @@
     <name>QObject</name>
     <message>
         <source>You don&apos;t have permission to operate this folder</source>
-        <translation>Du saknar behörighet att använda den här mappen</translation>
+        <translation>Du saknar behörighet att hantera den här mappen</translation>
     </message>
     <message>
         <source>Close</source>
@@ -172,7 +172,7 @@
     </message>
     <message>
         <source>Flashlight</source>
-        <translation>Blixtljus</translation>
+        <translation>Blixt</translation>
     </message>
     <message>
         <source>Gridlines</source>
@@ -276,7 +276,7 @@
     </message>
     <message>
         <source>Vivid</source>
-        <translation>Livliga färger</translation>
+        <translation>Klart</translation>
     </message>
     <message>
         <source>Warm</source>
@@ -307,7 +307,7 @@
     <name>takePhotoSettingAreaWidget</name>
     <message>
         <source>Flashlight</source>
-        <translation>Blixtljus</translation>
+        <translation>Blixt</translation>
     </message>
     <message>
         <source>On</source>
