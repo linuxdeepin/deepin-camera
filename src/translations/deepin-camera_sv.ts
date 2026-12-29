@@ -172,7 +172,7 @@
     </message>
     <message>
         <source>Flashlight</source>
-        <translation>Blixtbelysning</translation>
+        <translation>Blixtljus</translation>
     </message>
     <message>
         <source>Gridlines</source>
@@ -307,7 +307,7 @@
     <name>takePhotoSettingAreaWidget</name>
     <message>
         <source>Flashlight</source>
-        <translation>Blixtbelysning</translation>
+        <translation>Blixtljus</translation>
     </message>
     <message>
         <source>On</source>
