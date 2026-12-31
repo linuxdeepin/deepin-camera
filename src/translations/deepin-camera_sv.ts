@@ -64,7 +64,7 @@
     <name>QObject</name>
     <message>
         <source>You don&apos;t have permission to operate this folder</source>
-        <translation>Du saknar behörighet att använda den här mappen</translation>
+        <translation>Du saknar behörighet att hantera den här mappen</translation>
     </message>
     <message>
         <source>Close</source>
@@ -227,7 +227,7 @@
     </message>
     <message>
         <source>Display shortcuts</source>
-        <translation>Visa kortkommandon</translation>
+        <translation>Visa snabbtangenter</translation>
     </message>
     <message>
         <source>Stop taking photos</source>
@@ -276,15 +276,15 @@
     </message>
     <message>
         <source>Vivid</source>
-        <translation>Livfull</translation>
+        <translation>Klart</translation>
     </message>
     <message>
         <source>Warm</source>
-        <translation>Varm</translation>
+        <translation>Varma färger</translation>
     </message>
     <message>
         <source>Cold</source>
-        <translation>Kall</translation>
+        <translation>Kalla färger</translation>
     </message>
     <message>
         <source>Retro</source>

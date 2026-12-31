@@ -1,11 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="pl">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pl">
 <context>
     <name>CMainWindow</name>
     <message>
         <source>Video recording is in progress. Close the window?</source>
-        <translation>Nagrywanie wideo w trakcie. Czy na pewno zamknąć okno?</translation>
+        <translation>Trwa nagrywanie wideo. Czy na pewno zamknąć okno?</translation>
     </message>
     <message>
         <source>Open folder</source>
@@ -29,7 +27,7 @@
     </message>
     <message>
         <source>Switch Cameras</source>
-        <translation>Zmień kamerę</translation>
+        <translation>Przełącz kamerę</translation>
     </message>
 </context>
 <context>
@@ -114,11 +112,11 @@
     </message>
     <message>
         <source>4 pcs</source>
-        <translation>4 sztuki</translation>
+        <translation>4 zdjęcia</translation>
     </message>
     <message>
         <source>10 pcs</source>
-        <translation>10 sztuk</translation>
+        <translation>10 zdjęć</translation>
     </message>
     <message>
         <source>None</source>
@@ -130,7 +128,7 @@
     </message>
     <message>
         <source>Camera is an image and video capture utility using your PC camera or webcam.</source>
-        <translation>Kamera to narzędzie do przechwytywania obrazów i wideo za pomocą wbudowanej lub zewnętrznej kamery internetowej.</translation>
+        <translation>Kamera to narzędzie do robienia zdjęć i nagrywania filmów za pomocą wbudowanej lub zewnętrznej kamery internetowej.</translation>
     </message>
     <message>
         <source>File not saved</source>
@@ -182,11 +180,11 @@
     </message>
     <message>
         <source>1*1 lines</source>
-        <translation>1*1 linii</translation>
+        <translation>Linie 1*1</translation>
     </message>
     <message>
         <source>2*2 lines</source>
-        <translation>2*2 linii</translation>
+        <translation>Linie 2*2</translation>
     </message>
     <message>
         <source>Maximum resolution:</source>
@@ -233,7 +231,7 @@
     </message>
     <message>
         <source>Stop taking photos</source>
-        <translation>Przestań robić zdjęcia</translation>
+        <translation>Zatrzymaj robienie zdjęć</translation>
     </message>
     <message>
         <source>Context menu</source>
@@ -252,7 +250,7 @@
     </message>
     <message>
         <source>Stop taking photos</source>
-        <translation type="vanished">Przestań robić zdjęcia</translation>
+        <translation type="vanished">Zatrzymaj robienie zdjęć</translation>
     </message>
 </context>
 <context>
@@ -263,11 +261,11 @@
     </message>
     <message>
         <source>mp4</source>
-        <translation type="unfinished"></translation>
+        <translation>MP4</translation>
     </message>
     <message>
         <source>webm</source>
-        <translation type="unfinished"></translation>
+        <translation>WebM</translation>
     </message>
 </context>
 <context>
@@ -278,7 +276,7 @@
     </message>
     <message>
         <source>Vivid</source>
-        <translation>Żywy</translation>
+        <translation>Żywe kolory</translation>
     </message>
     <message>
         <source>Warm</source>
@@ -294,15 +292,15 @@
     </message>
     <message>
         <source>Film</source>
-        <translation>Film</translation>
+        <translation>Klisza</translation>
     </message>
     <message>
         <source>Gray</source>
-        <translation>Szary</translation>
+        <translation>Odcienie szarości</translation>
     </message>
     <message>
         <source>B&amp;W</source>
-        <translation>B&amp;W</translation>
+        <translation>Czarno-biały</translation>
     </message>
 </context>
 <context>
@@ -313,15 +311,15 @@
     </message>
     <message>
         <source>On</source>
-        <translation>Wł</translation>
+        <translation>Wł.</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation>Wył</translation>
+        <translation>Wył.</translation>
     </message>
     <message>
         <source>Delay capture</source>
-        <translation>Opóźnienie przechwytywania</translation>
+        <translation>Samowyzwalacz</translation>
     </message>
     <message>
         <source>None</source>
