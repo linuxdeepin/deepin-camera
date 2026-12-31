@@ -27,7 +27,7 @@
     </message>
     <message>
         <source>Switch Cameras</source>
-        <translation>Zmień kamerę</translation>
+        <translation>Przełącz kamerę</translation>
     </message>
 </context>
 <context>
@@ -296,7 +296,7 @@
     </message>
     <message>
         <source>Gray</source>
-        <translation>Szary</translation>
+        <translation>Odcienie szarości</translation>
     </message>
     <message>
         <source>B&amp;W</source>
